@@ -1,6 +1,10 @@
 # InferX system design
 
-**Status:** proposed; all capabilities in this document are planned. Validate interfaces through an MVP before splitting services or committing to a model stack.
+**Status:** CX-002 implements the decision-only FastAPI slice described below. The full architecture remains proposed.
+
+## CX-002 implementation
+
+The single Python service validates inputs, classifies by rules, selects typed agent and capability entries, and returns a route recommendation or abstention. A generated UUID correlates structured errors and decision metadata. Context is accepted as bounded input and stays request-local. The rules inspect the current message and flag a limited set of unresolved references. Offline tools live under `experiments/`. Provider execution and the OpenAI-compatible chat endpoint are deferred until a real provider adapter exists. The development service binds to loopback in the documented command.
 
 ## Design goals
 
@@ -127,9 +131,9 @@ MVP: one modular service and optional local model artifact; external providers c
 
 ## Open architecture decisions
 
-- Framework/API implementation language and web framework.
+- The foundation uses Python 3.12 as the target and FastAPI. Review runtime dependency support before adopting the ML stack.
 - Persistence format and default storage lifecycle for topic state.
 - Pricing source and how to treat provider caching/discounts.
 - Exact meaning and suitability of “JEV” / Jev adapter.
-- License confirmation and dependency/model/data compatibility.
+- Dependency, model and data license compatibility under the approved MIT license.
 - Deployment target and CI provider, after participant priorities and hardware constraints are known.

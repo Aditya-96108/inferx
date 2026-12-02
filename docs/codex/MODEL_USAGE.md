@@ -11,3 +11,12 @@
 | Delegated agents | None | No agents spawned |
 
 Never substitute a model name suggested by system catalogs or a default guess. Participant should confirm any unavailable Codex session metadata if it is required by the evidence pack.
+
+## CX-002
+
+| Field | Value | Evidence |
+| --- | --- | --- |
+| Codex model identifier | `gpt-6.2-sol` | Session runtime metadata |
+| Reasoning effort | Pending participant confirmation | No setting supplied |
+| Product inference and training | None | The measured classifier was deterministic Python rules |
+| Delegated agents | None | This session used one Codex agent |

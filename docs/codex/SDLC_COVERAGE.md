@@ -19,3 +19,13 @@ Status is per **this session**, not a claim about all future development.
 ## Codex role
 
 Codex assisted repository/environment inspection, primary-source research, product/architecture/experiment/roadmap planning and documentation editing in a single-agent session. No sub-agents were used. Available product/tool output did not expose model name or reasoning effort; see [MODEL_USAGE.md](MODEL_USAGE.md). This session does not claim complete lifecycle coverage.
+
+## CX-002 coverage
+
+| Stage | Observed work |
+| --- | --- |
+| Requirements and design | Reconciled the API-first roadmap with the decision-only endpoints. Recorded MIT approval and separated online serving from offline evaluation. |
+| Implementation | Implemented FastAPI endpoints, typed request and decision contracts, deterministic classification, registries, routing and traces. |
+| Verification | Passed 27 automated tests, static and formatting checks, and localhost HTTP checks on Python 3.13.12 and 3.12.12. |
+| Data and benchmarking | Versioned 156 synthetic examples. Evaluated a 78-item frozen split and saved measured results. |
+| CI and release | Configured a Python 3.12 push and PR workflow. See the session record for remote verification. Public deployment and competition submission are pending. |

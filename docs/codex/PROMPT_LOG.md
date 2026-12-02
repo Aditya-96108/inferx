@@ -9,3 +9,7 @@
 - **Session metadata:** exact Codex model/reasoning effort unavailable; pending participant confirmation in `MODEL_USAGE.md`.
 
 The exact prompt remains preserved in the user-provided attachment in the local Codex attachment area; the summary above is the repository-safe faithful copy and does not reproduce private app metadata.
+
+## CX-002
+
+The [participant's brief](prompts/CX-002.txt) preserves the supplied content with the private local path redacted. The workflow used nested repository navigation, the root instructions, multi-file implementation, local CLI dependency resolution, tests, a localhost API smoke check and an offline benchmark. See [the session record](sessions/CX-002.md) for actual commands and outcomes.

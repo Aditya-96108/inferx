@@ -1,6 +1,6 @@
 # 30-day implementation roadmap
 
-**Status:** proposed plan. Day 1 begins when implementation starts. Dates and scope should be re-baselined after hardware, workload and competition deadlines are confirmed.
+**Status:** proposed milestones. CX-002 delivered the decision API, rules, local evaluation and CI configuration. Provider integration and TF-IDF remain future work. The schedule depends on hardware, workload and verified competition deadlines.
 
 ## Priorities
 
@@ -11,7 +11,7 @@
 | Days | Milestone and dependencies | Acceptance criteria / deliverables | Test/evidence requirements | Risks and mitigation |
 |---|---|---|---|---|
 | 1–3 | Repository/product decisions; no code dependency | Confirm MVP workflow, language/runtime, dataset scope, license, official event rules and resource constraints. Keep docs aligned. | Decision log; reproducible environment inventory; no unsupported claims. | Scope creep; choose one representative task family and measurable success criterion. |
-| 4–7 | P0 API skeleton and provider abstraction | OpenAI-compatible local endpoint validates input and returns a deterministic stub or provider response. | Offline API contract and smoke tests. | Develop a stub first while provider access and compatibility are assessed. |
+| 4–7 | P0 decision API and later provider abstraction | Local classification and routing endpoints validate input and return typed decisions. Add OpenAI-compatible chat completion with a real provider adapter. | API contract and invalid input tests, local startup check. Gate any paid provider tests. | Provider key access and API compatibility. Build decision contracts first. |
 | 8–10 | P0 rules policy and trace schema; depends on API skeleton | Explainable rule decision, confidence/abstain representation, manual override, bounded timeout and structured redacted trace. | Unit tests for precedence/fallback; secret-redaction and trace schema tests. | Overdesigned policy; keep initial label set small. |
 | 11–14 | P0 baseline dataset and rules/TF-IDF evaluation; depends on data provenance and trace | Licensed, deduplicated, grouped split; rules and TF-IDF + Logistic Regression evaluated on fixed holdout with manifest. | Data leak checks; macro F1/calibration/confusion; deterministic offline rerun. | No valid data or labels; use a small participant-authored dataset, state limits, defer ML claims. |
 | 15–18 | P0 context baseline and topic switch cases; depends on context contract | Full-history and simple selected-context paths; source-linked topic records; continue/new/restore/cross-topic/ambiguous behavior with safe abstention. | Multi-topic and tenant isolation tests; token and required-fact accounting. | Omission or privacy leakage; authorization before retrieval, provenance and full-context fallback. |

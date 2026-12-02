@@ -15,3 +15,15 @@
 ## Evidence integrity
 
 Do not infer session model, reasoning effort, hidden tool calls, agent delegation or successful execution from product descriptions. Mark unavailable telemetry as pending participant confirmation. Keep measured, estimated, simulated and planned claims distinct. Update this index when a significant implementation, experiment, deployment or submission creates new evidence.
+
+## CX-002 evidence
+
+| Work | Evidence |
+| --- | --- |
+| Local implementation, commands, failures and verification | [CX-002 session](sessions/CX-002.md) |
+| Participant brief | [CX-002 prompt](prompts/CX-002.txt) |
+| Synthetic data and measured classification benchmark | [Dataset](../../data/baseline-v1/README.md), [report](../benchmarks/BASELINE_RESULTS.md), [JSON](../benchmarks/baseline-v1.json) |
+| Python 3.12 local verification | [CX-002 session](sessions/CX-002.md), [measured rerun and error analysis](../benchmarks/BASELINE_RESULTS_PY312.md) |
+| GitHub Actions | [Workflow](../../.github/workflows/ci.yml). See the session record for remote observations. |
+
+The status table above records CX-001. The current checkout includes the CX-002 decisions API and offline evaluation.

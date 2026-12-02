@@ -35,3 +35,10 @@ No item is marked competition-compliant based on this planning session.
 | Runnable release/deployment | Pending | Build, test and document local run; deployment only if selected and authorized. |
 | Benchmark claims | None | Require reproducible artifacts and methodology; never fabricate. |
 | Final submission | Pending | Review against official requirements before submission. |
+
+## CX-002 progress
+
+- The participant confirmed MIT. The existing license remains in the repository.
+- The decision API passed local verification on Python 3.12.12. The rules benchmark preserves both Python versions' artifacts. A release-ready demo remains pending.
+- The evidence pack contains current implementation, tests, decisions, benchmark and the actual CX-002 prompt. CX-001 model and effort information remain pending.
+- The approved CX-001 planning snapshot is recorded in commit `cdeb3f5`. Official event rules and submission remain unverified.

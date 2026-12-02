@@ -1,6 +1,6 @@
 # ADR-0003: Confirm the existing license before release
 
-- **Status:** Pending participant decision.
+- **Status:** Accepted by the participant in CX-002 on 2026-12-03.
 - **Date:** 2026-12-02
 
 ## Context
@@ -15,7 +15,7 @@ An MIT `LICENSE` file already exists at repository root. The project brief reque
 
 ## Decision
 
-No license was selected by this planning session. Confirm whether to retain MIT before making release claims.
+Retain the existing MIT license. CX-002 records the participant's approval.
 
 ## Consequences
 

@@ -1,0 +1,392 @@
+# INFERX — SESSION CX-002
+## Engineering Foundation and Baseline Intelligence
+
+Act as a senior AI infrastructure engineer, Python backend engineer and ML systems engineer.
+
+Continue development of InferX from the completed CX-001 planning session.
+
+This session must produce working, tested software and the first reproducible classification benchmark. Do not build the complete platform prematurely.
+
+## 1. Repository and instruction discovery
+
+Before modifying anything:
+
+- Locate the actual nested InferX repository at `[local workspace]\inferx`.
+- Verify the Git repository root, current branch, remote and working tree.
+- Do not modify the separate parent Git repository.
+- Read and follow the repository-level AGENTS.md.
+- Read the architecture, roadmap, benchmark methodology, architecture decision records and CX-001 session report.
+- Identify inconsistencies between existing documentation and this session's instructions.
+- Preserve existing planning work.
+
+The participant approves retaining the existing MIT license.
+
+Update the pending license decision accordingly.
+
+Record actual CX-001 model and reasoning-effort metadata only if supplied by the participant. Otherwise leave it pending.
+
+Review the existing planning changes and propose the initial planning commit:
+
+`docs: establish InferX planning baseline`
+
+Ask for approval before committing or pushing. Do not mix the planning baseline with new application implementation in the same commit.
+
+## 2. Environment setup
+
+Use Python 3.12 and uv for dependency and virtual environment management.
+
+The machine currently has Python 3.13.12, Node.js 22.20.0, npm 10.8.2, Git and uv.
+
+- Check whether Python 3.12 is already available.
+- If unavailable, explain the installation command and request approval before downloading it.
+- Do not remove or modify the existing Python installation.
+- Create an isolated project environment.
+- Create pyproject.toml and a reproducible dependency lockfile.
+- Use minimal dependencies.
+- Configure Ruff for linting and formatting.
+- Configure Pytest for automated testing.
+- Configure appropriate static type checking.
+- Support Windows development.
+- Do not install PyTorch, Transformers, Docker or heavy ML dependencies during this session.
+
+Use a CPU-first development strategy.
+
+## 3. Establish the application foundation
+
+Implement a minimal, modular FastAPI application consistent with the approved architecture.
+
+Create modules for:
+
+- API routes.
+- Application configuration.
+- Typed request and response schemas.
+- Classifier interfaces.
+- Rule-based classifier.
+- Agent registry.
+- Model capability registry.
+- Routing policy.
+- Execution traces.
+- Evaluation utilities.
+- Automated tests.
+
+Use dependency injection and strong typing where appropriate.
+
+Keep offline evaluation code separate from online request-serving code.
+
+Avoid premature microservices and unnecessary abstractions.
+
+## 4. Implement the request intelligence schema
+
+Define validated schemas representing:
+
+- Request ID.
+- Conversation ID, where provided.
+- User message.
+- Optional recent conversation context.
+- Domain.
+- Intent.
+- Task complexity.
+- Candidate agent.
+- Retrieval requirements.
+- Tool requirements.
+- Ambiguity status.
+- Out-of-domain status.
+- Classifier identifier.
+- Decision explanation.
+- Classification latency.
+
+Support the initial domains:
+
+- Coding.
+- Finance.
+- Data analysis.
+- Research.
+- Mathematics.
+- General assistance.
+- Unknown or ambiguous.
+
+Domain and intent must remain separate concepts.
+
+Do not represent arbitrary heuristic scores as calibrated probabilities.
+
+If the rule-based classifier produces a score, explicitly identify it as a heuristic score.
+
+## 5. Implement the first baseline classifier
+
+Create a deterministic, explainable rule-based classifier.
+
+Requirements:
+
+- Keyword and phrase matching.
+- Normalisation and case handling.
+- Multiple candidate domains.
+- Explicit handling of conflicting signals.
+- Unknown-domain detection.
+- Ambiguous request detection.
+- Deterministic tie-breaking or abstention.
+- Human-readable decision explanations.
+- Measured classification latency.
+
+Avoid forcing every request into a known domain.
+
+Include difficult examples such as:
+
+- "Explain Python decorators."
+- "Calculate the compound interest on 100000."
+- "Analyse this CSV and identify revenue trends."
+- "Compare these two companies."
+- "Can you fix it?"
+- "Now do the same for the other one."
+- "Write Python code to analyse a company's financial statements."
+
+The final example should demonstrate cross-domain ambiguity or multiple candidate domains.
+
+Document the limitations of rule-based classification.
+
+## 6. Implement the initial routing policy
+
+Create a lightweight routing policy that consumes classification results.
+
+The routing policy should:
+
+- Select a registered agent when appropriate.
+- Select a model capability tier.
+- Identify potential deterministic tool execution.
+- Abstain or request clarification when the request cannot be routed reliably.
+- Return a structured routing decision.
+- Explain why the decision was made.
+
+Keep agent selection independent from model selection.
+
+Define agent and model registries using typed configuration.
+
+Do not call paid LLM APIs in this session.
+
+Do not claim that agent execution or actual model inference has occurred when only a routing decision has been generated.
+
+## 7. Implement API endpoints
+
+Create:
+
+- GET /health
+- GET /ready
+- GET /v1/agents
+- POST /v1/classify
+- POST /v1/route
+
+Provide automatic OpenAPI documentation.
+
+Return appropriate HTTP status codes for invalid input and internal failures.
+
+Include request IDs, structured errors and basic structured logging.
+
+Do not log sensitive user prompts by default.
+
+Do not implement OpenAI-compatible chat completion endpoints until actual provider execution exists.
+
+## 8. Create the initial evaluation dataset
+
+Create a versioned development dataset with approximately 120–180 labelled examples.
+
+Include:
+
+- Clear single-domain requests.
+- Multi-domain requests.
+- Ambiguous requests.
+- Out-of-domain requests.
+- Short and long prompts.
+- Informal user language.
+- Spelling variations.
+- Context-dependent follow-up questions.
+- Topic-switching conversations.
+- Adversarial keyword combinations.
+
+Document dataset origin and label definitions.
+
+Clearly identify manually authored or AI-generated synthetic examples.
+
+Separate development examples from a frozen evaluation subset.
+
+Keep related conversation turns and paraphrase groups together when splitting datasets to avoid leakage.
+
+Do not tune the classifier against the frozen evaluation subset.
+
+This dataset is an initial development resource, not sufficient evidence of production generalisation.
+
+## 9. Build a reproducible benchmark harness
+
+Implement a command-line evaluation script that evaluates the rule-based classifier.
+
+Measure:
+
+- Accuracy on unambiguous single-domain examples.
+- Macro F1.
+- Per-class precision and recall.
+- Confusion matrix.
+- Ambiguity detection performance.
+- Abstention rate.
+- Accuracy among non-abstained requests.
+- Out-of-domain detection.
+- Mean classification latency.
+- Median classification latency.
+- P95 classification latency.
+
+Where metrics are inappropriate for a particular label structure, explain the limitation and use suitable alternatives.
+
+Record:
+
+- Dataset version and checksum.
+- Classifier version.
+- Python version.
+- Evaluation timestamp.
+- Available hardware information.
+- Evaluation configuration.
+- Random seed where applicable.
+
+Save actual results in machine-readable JSON and a readable Markdown report.
+
+Never fabricate benchmark numbers.
+
+Clearly distinguish classifier latency from complete AI request latency.
+
+This benchmark will become the baseline for subsequent TF-IDF, transformer and JEV comparisons.
+
+## 10. Verification and testing
+
+Write meaningful automated tests covering:
+
+- Clear domain classification.
+- Unknown-domain requests.
+- Conflicting classification signals.
+- Ambiguous follow-up questions.
+- Empty and invalid input.
+- Case and whitespace normalisation.
+- Deterministic classification.
+- Agent registry behaviour.
+- Routing policy behaviour.
+- API request validation.
+- API response schemas.
+- Health endpoints.
+- Benchmark metric correctness.
+
+Include regression tests for discovered defects.
+
+Run the tests, linting and type checks.
+
+If failures occur, investigate and fix them. Record meaningful debugging activity in the session evidence.
+
+Do not suppress failures merely to obtain a successful test report.
+
+## 11. Initial CI automation
+
+Create a GitHub Actions workflow that:
+
+- Runs on pushes and pull requests.
+- Configures Python 3.12 and uv.
+- Installs locked dependencies.
+- Runs linting.
+- Runs static type checks.
+- Runs automated tests.
+- Runs a lightweight baseline evaluation smoke test.
+
+Do not claim that GitHub Actions passed remotely until an actual workflow run has been observed.
+
+Local verification and remote CI verification must be recorded separately.
+
+## 12. Documentation and competition evidence
+
+Update README.md with exact commands for:
+
+- Environment setup.
+- Starting the API.
+- Running tests.
+- Running linting and type checks.
+- Reproducing the baseline benchmark.
+- Sending an example classification request.
+
+Update the architecture and roadmap only where implementation decisions require changes.
+
+Create:
+
+- docs/codex/sessions/CX-002.md
+- docs/benchmarks/BASELINE_RESULTS.md
+- Dataset documentation.
+
+Update:
+
+- docs/codex/EVIDENCE_INDEX.md
+- docs/codex/SDLC_COVERAGE.md
+- docs/codex/MODEL_USAGE.md
+- docs/codex/PROMPT_LOG.md
+- docs/codex/COMPETITION_CHECKLIST.md
+
+Record actual prompts, commands, tests, failures, fixes, decisions and artefacts.
+
+Document how repository navigation, AGENTS.md instructions, multi-file implementation, automated testing and CLI execution were used during this session.
+
+Record actual model and reasoning effort only when available or confirmed by the participant.
+
+Do not invent competition evidence.
+
+## 13. Git workflow
+
+Maintain logical boundaries between changes.
+
+Propose meaningful commits such as:
+
+- feat: establish FastAPI application foundation
+- feat: implement deterministic classification and routing baseline
+- test: add classification and routing regression coverage
+- feat: add reproducible baseline evaluation harness
+- ci: automate linting tests and evaluation checks
+- docs: record CX-002 implementation and benchmark evidence
+
+These are suggested commit boundaries, not mandatory artificial commits.
+
+Only commit genuine completed work after participant approval.
+
+Do not push without approval.
+
+Do not rewrite history or manufacture development activity.
+
+## 14. Acceptance criteria
+
+CX-002 is complete only when:
+
+- The application starts successfully.
+- Classification and routing endpoints return validated responses.
+- Ambiguous requests are handled explicitly.
+- The baseline dataset is versioned and documented.
+- The evaluation harness produces actual reproducible results.
+- Automated tests pass locally.
+- Linting and type checks pass locally.
+- The CI workflow is configured.
+- README commands are accurate.
+- Codex evidence documents reflect actual work.
+- Remaining limitations are clearly stated.
+
+## 15. Completion report
+
+At the end, provide:
+
+1. Repository and environment status.
+2. AGENTS.md instructions followed.
+3. Files created and modified.
+4. Architecture decisions.
+5. Implemented functionality.
+6. Actual API request and response examples.
+7. Dataset size and composition.
+8. Actual benchmark results.
+9. Test counts and results.
+10. Linting and type-check results.
+11. Bugs encountered and fixes applied.
+12. CI configuration and verification status.
+13. Security considerations.
+14. Known limitations.
+15. Recommended commit boundaries.
+16. Exact commands to reproduce the application and benchmark.
+17. Recommended CX-003 objective.
+
+Do not implement transformer training, JEV integration, production context switching, frontend dashboards or external LLM execution during this session.
+
+Begin CX-002 now. Work incrementally, execute available commands, verify the results and stop after completing the acceptance criteria.
