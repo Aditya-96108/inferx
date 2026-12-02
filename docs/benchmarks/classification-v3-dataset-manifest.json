@@ -1,0 +1,248 @@
+{
+  "dataset": "classification-v3",
+  "seed": 109,
+  "ratios": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "licenses": {
+    "banking": "CC-BY-4.0",
+    "gsm8k": "MIT",
+    "mbpp": "CC-BY-4.0",
+    "clinc": "Upstream CLINC LICENSE",
+    "synthetic-v2": "MIT",
+    "synthetic-v3": "MIT"
+  },
+  "cleaning": {
+    "input": 3501,
+    "exact_removed": 4,
+    "near_duplicate_links": 77,
+    "conflicting_near_removed": 4
+  },
+  "splits": {
+    "train": {
+      "count": 2412,
+      "sha256": "bc9a758923af792edfcb6d4bb4d17c34f13f2994745c11a94add2799e678e34f",
+      "labels": {
+        "mathematics": 463,
+        "finance": 917,
+        "general_assistance": 478,
+        "ood": 225,
+        "coding": 305,
+        "ambiguous": 8,
+        "research": 8,
+        "data_analysis": 8
+      },
+      "sources": {
+        "gsm8k": 455,
+        "banking": 454,
+        "clinc": 1142,
+        "mbpp": 297,
+        "synthetic-v2": 64
+      },
+      "source_by_label": {
+        "coding": {
+          "mbpp": 297,
+          "synthetic-v2": 8
+        },
+        "finance": {
+          "banking": 454,
+          "clinc": 455,
+          "synthetic-v2": 8
+        },
+        "data_analysis": {
+          "synthetic-v2": 8
+        },
+        "research": {
+          "synthetic-v2": 8
+        },
+        "mathematics": {
+          "gsm8k": 455,
+          "synthetic-v2": 8
+        },
+        "general_assistance": {
+          "clinc": 470,
+          "synthetic-v2": 8
+        },
+        "ambiguous": {
+          "synthetic-v2": 8
+        },
+        "ood": {
+          "clinc": 217,
+          "synthetic-v2": 8
+        }
+      }
+    },
+    "validation": {
+      "count": 524,
+      "sha256": "52a2edf42d45f13a8352e9f72762bfa8d2b381c9a1bdb82407f556c5ec3f41f8",
+      "labels": {
+        "general_assistance": 92,
+        "finance": 203,
+        "mathematics": 100,
+        "ood": 57,
+        "coding": 66,
+        "ambiguous": 2,
+        "research": 2,
+        "data_analysis": 2
+      },
+      "sources": {
+        "clinc": 250,
+        "banking": 96,
+        "gsm8k": 98,
+        "mbpp": 64,
+        "synthetic-v2": 16
+      },
+      "source_by_label": {
+        "coding": {
+          "mbpp": 64,
+          "synthetic-v2": 2
+        },
+        "finance": {
+          "banking": 96,
+          "clinc": 105,
+          "synthetic-v2": 2
+        },
+        "data_analysis": {
+          "synthetic-v2": 2
+        },
+        "research": {
+          "synthetic-v2": 2
+        },
+        "mathematics": {
+          "gsm8k": 98,
+          "synthetic-v2": 2
+        },
+        "general_assistance": {
+          "clinc": 90,
+          "synthetic-v2": 2
+        },
+        "ambiguous": {
+          "synthetic-v2": 2
+        },
+        "ood": {
+          "clinc": 55,
+          "synthetic-v2": 2
+        }
+      }
+    },
+    "test": {
+      "count": 557,
+      "sha256": "454489c5c04010e891510655ac548f6722480f0546d295705976644bd58e3841",
+      "labels": {
+        "finance": 196,
+        "coding": 72,
+        "mathematics": 105,
+        "ood": 63,
+        "general_assistance": 97,
+        "research": 8,
+        "data_analysis": 8,
+        "ambiguous": 8
+      },
+      "sources": {
+        "clinc": 234,
+        "mbpp": 64,
+        "gsm8k": 97,
+        "banking": 98,
+        "synthetic-v3": 48,
+        "synthetic-v2": 16
+      },
+      "source_by_label": {
+        "coding": {
+          "mbpp": 64,
+          "synthetic-v3": 6,
+          "synthetic-v2": 2
+        },
+        "finance": {
+          "clinc": 90,
+          "banking": 98,
+          "synthetic-v3": 6,
+          "synthetic-v2": 2
+        },
+        "data_analysis": {
+          "synthetic-v3": 6,
+          "synthetic-v2": 2
+        },
+        "research": {
+          "synthetic-v3": 6,
+          "synthetic-v2": 2
+        },
+        "mathematics": {
+          "gsm8k": 97,
+          "synthetic-v3": 6,
+          "synthetic-v2": 2
+        },
+        "general_assistance": {
+          "clinc": 89,
+          "synthetic-v3": 6,
+          "synthetic-v2": 2
+        },
+        "ambiguous": {
+          "synthetic-v2": 2,
+          "synthetic-v3": 6
+        },
+        "ood": {
+          "clinc": 55,
+          "synthetic-v3": 6,
+          "synthetic-v2": 2
+        }
+      }
+    }
+  },
+  "publisher_sources": [
+    [
+      "clinc/oos-eval",
+      "828f8093932c8fe6ca7936c3d2e52903b1c523de",
+      "data/data_full.json",
+      "clinc-data_full.json",
+      "36923c3705a59e08fe9c3883d8bc2dd966ef93e22cb78ac41171782a698d56e0"
+    ],
+    [
+      "clinc/oos-eval",
+      "828f8093932c8fe6ca7936c3d2e52903b1c523de",
+      "data/domains.json",
+      "clinc-domains.json",
+      "b947b579d3b8e74b06f93b01083d8efaff2888b43a3e362533bd88a6e1211b3a"
+    ],
+    [
+      "PolyAI-LDN/task-specific-datasets",
+      "57ec275d8078af65b7731c2a98be812d844a6d6b",
+      "banking_data/train.csv",
+      "banking-train.csv",
+      "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b"
+    ],
+    [
+      "PolyAI-LDN/task-specific-datasets",
+      "57ec275d8078af65b7731c2a98be812d844a6d6b",
+      "banking_data/test.csv",
+      "banking-test.csv",
+      "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d"
+    ],
+    [
+      "openai/grade-school-math",
+      "3101c7d5072418e28b9008a6636bde82a006892c",
+      "grade_school_math/data/train.jsonl",
+      "gsm8k-train.jsonl",
+      "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465"
+    ],
+    [
+      "openai/grade-school-math",
+      "3101c7d5072418e28b9008a6636bde82a006892c",
+      "grade_school_math/data/test.jsonl",
+      "gsm8k-test.jsonl",
+      "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14"
+    ],
+    [
+      "google-research/google-research",
+      "3f50d68e50ea49b01f476b4ff77fa473168a9dd7",
+      "mbpp/sanitized-mbpp.json",
+      "mbpp-sanitized-mbpp.json",
+      "ca95deaa9a01ef0a6f439f88bcf0dd3db3563d22f22aad6cae04ebb9a8d8c8e9"
+    ]
+  ],
+  "local_inputs": {
+    "data/classification-v2/train.jsonl": "b9120b233c44d808349d940f150688d02cc78edafe6233b2d7b02f6b9c49424a",
+    "data/classification-v3/review-challenges.jsonl": "4b99478d1e08f5f540fcba3bed3ccb5e0e1c24e1b4352f5ead2bb4c7e5f67b2d"
+  }
+}

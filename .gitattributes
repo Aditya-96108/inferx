@@ -1,2 +1,3 @@
 data/baseline-v1/*.jsonl text eol=lf
 data/classification-v2/*.jsonl text eol=lf
+data/classification-v3/*.jsonl text eol=lf

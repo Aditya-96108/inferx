@@ -33,3 +33,7 @@ Codex assisted repository/environment inspection, primary-source research, produ
 ## CX-003 coverage
 
 Implemented split validation, CPU training, a versioned heuristic, a JSON inference adapter and opt-in API configuration. Ran a reproducibility check, paired evaluation, 34 local tests, lint, static checks and CI-equivalent smoke commands. Observed remote CI success for the published CX-002 revision. CX-003 remains local. See [session evidence](sessions/CX-003.md).
+
+## CX-003B coverage
+
+Published CX-003 after a separate reproduction, safety review and verification. Verified its remote workflow. Built and measured the CX-003B dataset and statistical classifiers locally, added an optional API adapter and prepared a participant review export. Human review and transformer implementation are pending. [CX-003B evidence](sessions/CX-003B.md)

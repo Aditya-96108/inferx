@@ -9,6 +9,8 @@ def route(result: Classification, registry: Registry) -> Decision:
         )
     if result.out_of_domain:
         return Decision(action=RouteAction.ABSTAIN, explanation="No supported domain matched.")
+    if result.abstention_reason is not None:
+        return Decision(action=RouteAction.ABSTAIN, explanation=result.explanation)
     agent = registry.agent_for(result.domain)
     model = registry.model_for(result.complexity) if agent else None
     if agent is None or model is None:

@@ -32,3 +32,11 @@ Do not infer session model, reasoning effort, hidden tool calls, agent delegatio
 - [Paired benchmark and raw predictions](../benchmarks/CLASSIFICATION_V2.md)
 - [Model card](../architecture/CLASSIFIER_MODEL_CARD.md)
 - [Dataset and leakage boundaries](../../data/classification-v2/README.md)
+
+## CX-003B evidence
+
+- [Session, publication verification and local checks](sessions/CX-003B.md)
+- [Dataset selection, provenance and licenses](../research/DATASET_SELECTION.md)
+- [Measured statistical comparison and confidence curves](../benchmarks/CLASSIFICATION_V3.md)
+- [Human review instructions](../../data/classification-v3/README.md)
+- [Transformer experiment plan](../research/TRANSFORMER_EXPERIMENT_PLAN.md)

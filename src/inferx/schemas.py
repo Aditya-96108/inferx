@@ -78,6 +78,8 @@ class Classification(BaseModel):
     classifier_id: str
     explanation: str
     latency_ms: float = Field(ge=0)
+    confidence: float | None = Field(default=None, ge=0, le=1)
+    abstention_reason: str | None = None
 
 
 class Agent(BaseModel):

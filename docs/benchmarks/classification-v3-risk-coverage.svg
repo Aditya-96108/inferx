@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400" role="img" aria-label="Validation and test risk versus coverage for Naive Bayes">
+<rect width="760" height="400" fill="white"/><g font-family="Arial, sans-serif" fill="#152c38">
+<text x="72" y="25" font-size="18" font-weight="700">Multinomial Naive Bayes: risk versus coverage</text>
+<path d="M72 50V320 M72 320H692" stroke="#e3e9eb"/>
+<text x="72" y="340" text-anchor="middle" font-size="12">0%</text>
+<text x="62" y="324" text-anchor="end" font-size="12">0%</text>
+<path d="M196 50V320 M72 266H692" stroke="#e3e9eb"/>
+<text x="196" y="340" text-anchor="middle" font-size="12">20%</text>
+<text x="62" y="270" text-anchor="end" font-size="12">5%</text>
+<path d="M320 50V320 M72 212H692" stroke="#e3e9eb"/>
+<text x="320" y="340" text-anchor="middle" font-size="12">40%</text>
+<text x="62" y="216" text-anchor="end" font-size="12">10%</text>
+<path d="M444 50V320 M72 158H692" stroke="#e3e9eb"/>
+<text x="444" y="340" text-anchor="middle" font-size="12">60%</text>
+<text x="62" y="162" text-anchor="end" font-size="12">15%</text>
+<path d="M568 50V320 M72 104H692" stroke="#e3e9eb"/>
+<text x="568" y="340" text-anchor="middle" font-size="12">80%</text>
+<text x="62" y="108" text-anchor="end" font-size="12">20%</text>
+<path d="M692 50V320 M72 50H692" stroke="#e3e9eb"/>
+<text x="692" y="340" text-anchor="middle" font-size="12">100%</text>
+<text x="62" y="54" text-anchor="end" font-size="12">25%</text>
+<path d="M72 50V320H692" fill="none" stroke="#536b75"/>
+<text x="380" y="369" text-anchor="middle" font-size="14">Coverage (fraction accepted)</text>
+<text x="18" y="190" text-anchor="middle" transform="rotate(-90 18 190)" font-size="14">Error among accepted requests</text>
+<polyline points="664.79,190.66 664.79,190.66 664.79,190.66 664.79,190.66 664.79,190.66 662.42,194.47 650.59,213.99 648.22,217.99 637.57,231.88 635.21,236.05 625.74,248.46 616.27,256.61 605.63,269.71 596.16,273.68 584.33,282.59 568.95,291.71 560.66,296.46 540.55,311.82 512.15,314.19 473.11,320.00 105.13,320.00" fill="none" stroke="#006670" stroke-width="2"/>
+<polyline points="657.69,193.45 657.69,193.45 657.69,193.45 657.69,193.45 657.69,193.45 655.32,197.32 643.49,217.14 641.12,221.21 631.66,233.23 629.29,237.45 619.82,250.02 610.36,258.29 599.71,271.57 590.24,275.62 578.41,284.67 563.03,293.98 554.75,298.82 534.63,314.48 507.42,314.13 468.37,320.00 105.13,320.00" fill="none" stroke="#006670" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="410" y="47" font-size="12" fill="#006670">Validation</text>
+<polyline points="651.93,129.29 651.93,129.29 651.93,129.29 651.93,129.29 650.82,131.00 648.59,132.36 644.14,139.30 633.01,157.14 621.87,169.15 611.86,175.26 596.27,196.18 582.92,211.76 568.45,225.56 551.75,234.80 538.39,247.83 527.26,253.99 517.24,255.20 497.21,269.11 477.17,284.40 444.89,300.66 90.92,320.00" fill="none" stroke="#974300" stroke-width="2"/>
+<polyline points="643.02,130.53 643.02,130.53 643.02,130.53 643.02,130.53 641.91,132.27 639.68,133.65 635.23,140.71 625.21,157.02 614.08,169.20 604.06,175.40 588.48,196.64 575.12,212.48 561.77,226.73 545.07,236.14 531.71,249.39 521.69,253.17 511.68,254.38 491.64,268.44 471.61,283.90 439.32,300.36 89.81,320.00" fill="none" stroke="#974300" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="545" y="47" font-size="12" fill="#974300">Test</text>
+<text x="610" y="388" font-size="11" text-anchor="end">Dashed: heuristic guard</text></g></svg>

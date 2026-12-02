@@ -24,3 +24,7 @@ Never substitute a model name suggested by system catalogs or a default guess. P
 ## CX-003
 
 The runtime identifies Codex as `gpt-6.2-sol`. Reasoning effort was unavailable and participant confirmation was requested. Codex authored the separate synthetic training and holdout batches. The evaluated learned classifier was locally trained Logistic Regression using scikit-learn 1.9.1. No delegated agents or external inference services were used.
+
+## CX-003B
+
+Available runtime metadata identifies the Codex model as `gpt-6.2-sol`. Reasoning effort remains pending participant confirmation. Codex wrote 48 synthetic challenge examples. Scikit-learn 1.9.1 executed the measured classical models locally. No external inference or transformer training was used.

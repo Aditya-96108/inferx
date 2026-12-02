@@ -25,6 +25,7 @@ from inferx.schemas import (
     RouteResponse,
     ServiceStatus,
 )
+from inferx.statistical_v3 import STATISTICAL_ID, StatisticalClassifier
 from inferx.traces import record
 
 logger = logging.getLogger("inferx.api")
@@ -168,11 +169,15 @@ def configured_classifier() -> Classifier:
         return RuleClassifier()
     if choice == HEURISTIC_ID:
         return HeuristicClassifier()
-    if choice == LINEAR_ID:
+    if choice in (LINEAR_ID, STATISTICAL_ID):
         path = os.getenv("INFERX_MODEL_PATH")
         if not path:
             raise ValueError("Set INFERX_MODEL_PATH to a locally trained JSON artifact")
-        return LinearClassifier.load(Path(path))
+        return (
+            LinearClassifier.load(Path(path))
+            if choice == LINEAR_ID
+            else StatisticalClassifier.load(Path(path))
+        )
     raise ValueError("Unsupported INFERX_CLASSIFIER setting")
 
 

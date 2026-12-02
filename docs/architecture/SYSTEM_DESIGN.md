@@ -8,6 +8,8 @@ The single Python service validates inputs, classifies by rules, selects typed a
 
 CX-003 keeps the original rules as the API default and exposes an expanded heuristic and an offline-trained linear classifier by startup configuration. The linear model uses a bounded, schema-validated JSON artifact and pure Python inference. Invalid classifier configuration fails startup. See the [classifier model card](CLASSIFIER_MODEL_CARD.md).
 
+CX-003B adds a third opt-in statistical adapter. It keeps confidence, ambiguity, OOD and acceptance separate at the API boundary. Unknown requests can be rejected for insufficient evidence without asserting OOD. See [ADR-0004](decisions/ADR-0004-classification-and-abstention.md).
+
 ## Design goals
 
 - OpenAI-compatible ingress and direct route override.

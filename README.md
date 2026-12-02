@@ -77,6 +77,29 @@ uv run --locked uvicorn inferx.api:app --host 127.0.0.1 --port 8000
 
 Use `heuristic-v2` for the expanded phrase rules, or `rules-v1` for the original default. Training and scoring are offline. Serving the exported JSON requires only the existing API dependencies. See the [paired benchmark](docs/benchmarks/CLASSIFICATION_V2.md), [dataset](data/classification-v2/README.md) and [model card](docs/architecture/CLASSIFIER_MODEL_CARD.md).
 
+### CX-003B public-data experiment
+
+The versioned dataset builder downloads under 9 MB of pinned public source files. It writes the splits and the 128-row human-review CSV under ignored `data/processed/classification-v3/`. See [source licenses](docs/research/DATASET_SELECTION.md) and [review instructions](data/classification-v3/README.md).
+
+```powershell
+$env:UV_PROJECT_ENVIRONMENT = ".venv-py312"
+$env:OPENBLAS_NUM_THREADS = "1"
+$env:OMP_NUM_THREADS = "1"
+uv sync --locked --python 3.12
+uv run --locked python -m experiments.dataset_v3 --download
+uv run --locked python -m experiments.statistical_v3
+```
+
+Serve the validation-selected model only for local evaluation:
+
+```powershell
+$env:INFERX_CLASSIFIER = "statistical-v3"
+$env:INFERX_MODEL_PATH = "artifacts/classification-v3/statistical-v3.json"
+uv run --locked uvicorn inferx.api:app --host 127.0.0.1 --port 8000
+```
+
+In another window, send `{"message":"Where can I check my bank account balance?"}` to `POST /v1/route` to obtain a finance recommendation with a confidence estimate. A request with no learned features can return `abstention_reason: "no_features"` and `action: "abstain"`. Existing endpoints and the default rules remain supported. See the [comparison, curves and limitations](docs/benchmarks/CLASSIFICATION_V3.md).
+
 ## Configuration and secrets
 
 Run the development service on loopback. Public exposure requires authentication, rate limits and operational controls. The API issues request IDs, validates message and body sizes, and emits decision metadata through the `inferx.decisions` logger when INFO logging is enabled. It avoids recording prompt and conversation contents. Future integrations must read credentials from environment variables or a secret manager.

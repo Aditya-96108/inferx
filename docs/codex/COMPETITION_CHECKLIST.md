@@ -42,3 +42,8 @@ No item is marked competition-compliant based on this planning session.
 - The decision API passed local verification on Python 3.12.12. The rules benchmark preserves both Python versions' artifacts. A release-ready demo remains pending.
 - The evidence pack contains current implementation, tests, decisions, benchmark and the actual CX-002 prompt. CX-001 model and effort information remain pending.
 - The approved CX-001 planning snapshot is recorded in commit `cdeb3f5`. Official event rules and submission remain unverified.
+
+## CX-003B progress
+
+- Historical CX-003 was verified and published as `50a85ed`, with an observed successful [GitHub Actions run](https://github.com/Aditya-96108/inferx/actions/runs/46950441675).
+- The local CX-003B pipeline, benchmark and API evidence are linked in the [session record](sessions/CX-003B.md). The prepared review CSV has no participant annotations. Public deployment and submission remain pending.

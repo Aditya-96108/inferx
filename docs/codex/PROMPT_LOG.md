@@ -17,3 +17,7 @@ The [participant's brief](prompts/CX-002.txt) preserves the supplied content wit
 ## CX-003
 
 The participant instructed Codex to preserve the original rules and benchmark, train and compare a CPU model and a separately versioned heuristic on a new common holdout, guard against data leakage, document reproducibility, extend the API, run checks and record model metadata. The brief authorized lightweight dependencies and local work and reserved commits, pushes, heavy frameworks, large datasets and paid services for separate approval. See [CX-003](sessions/CX-003.md) for the workflow.
+
+## CX-003B
+
+The pasted brief requested publication of verified historical CX-003, dataset sourcing and reproducible preparation, statistical and calibration experiments, a human review export, opt-in API integration, transformer planning and evidence. It authorized small public downloads and CPU work. New CX-003B commits, heavy frameworks, GPU rental and transformer training were outside the approval. See [CX-003B](sessions/CX-003B.md).

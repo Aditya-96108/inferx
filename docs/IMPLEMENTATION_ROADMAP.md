@@ -1,6 +1,6 @@
 # 30-day implementation roadmap
 
-**Status:** proposed milestones. CX-002 delivered the decision API, rules, local evaluation and CI configuration. Provider integration and TF-IDF remain future work. The schedule depends on hardware, workload and verified competition deadlines.
+**Status:** CX-002 delivered the decision API and CX-003 published versioned statistical baselines. CX-003B built a larger dataset pipeline and evaluated confidence, abstention and source bias. Prioritize human adjudication and broader support for the rare outcomes before any production routing or transformer claims. See the [planned transformer experiment](research/TRANSFORMER_EXPERIMENT_PLAN.md).
 
 ## Priorities
 
