@@ -1,0 +1,11 @@
+# Install only in a disposable GPU notebook/runtime, never in the laptop environment.
+# Rebuild the cloud runtime from these exact top-level versions; record resolved versions in results.
+torch==2.6.0
+transformers==4.49.0
+sentence-transformers==3.4.1
+safetensors==0.5.3
+accelerate==1.4.0
+peft==0.14.0
+scikit-learn==1.6.1
+numpy==2.2.3
+psutil==7.0.0
