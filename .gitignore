@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+.venv-py312/
 venv/
 *.egg-info/
 dist/
