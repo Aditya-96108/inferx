@@ -1,0 +1,11 @@
+# Prompt and workflow log
+
+## CX-001 — initial project planning
+
+- **Date:** 2026-12-02 (Asia/Calcutta project date context).
+- **Prompt source:** participant's CX-001 pasted attachment. The public record omits its private local path.
+- **Faithful task summary:** Participant instructed Codex to inspect environment and the existing repository without exposing secrets or initializing a second repository; create repository-level `AGENTS.md`; analyze the problem and competitive landscape using authoritative sources while separating facts from hypotheses; propose modular system architecture and failure scenarios; define reproducible experiments and metrics; create a prioritized 30-day roadmap; create a Codex evidence pack and record unavailable model metadata as pending; create README, `.gitignore`, optional `.env.example`, proposed directory structure and initial ADRs; inspect the full diff; do not push or commit before review; do not implement the full application, train models or install heavy ML dependencies in this session; stop after this planning session.
+- **Workflow actually used:** inspected pasted request and workspace/repository; checked local runtime versions and tool availability; reviewed the existing nested repository and MIT license; searched primary-source docs/repositories for relevant systems; created planning/docs/evidence artifacts. No product code, dependency install, test, model training, commit or push.
+- **Session metadata:** exact Codex model/reasoning effort unavailable; pending participant confirmation in `MODEL_USAGE.md`.
+
+The exact prompt remains preserved in the user-provided attachment in the local Codex attachment area; the summary above is the repository-safe faithful copy and does not reproduce private app metadata.
