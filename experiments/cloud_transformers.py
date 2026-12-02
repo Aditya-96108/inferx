@@ -746,6 +746,7 @@ def run_transformer(args: argparse.Namespace, *, lora: bool) -> None:
     best_validation_probs: Any | None = None
     stale_epochs = int(progress.get("stale_epochs", 0))
     curves: list[dict[str, Any]] = list(progress.get("loss_curve", []))
+    prior_training_seconds = float(progress.get("cumulative_training_seconds", 0.0))
     prior_changed_parameters = bool(progress.get("changed_trainable_parameters", False))
     started = time.perf_counter()
     if device.type == "cuda":
@@ -827,6 +828,7 @@ def run_transformer(args: argparse.Namespace, *, lora: bool) -> None:
             "best_epoch": best_epoch,
             "stale_epochs": stale_epochs,
             "loss_curve": curves,
+            "cumulative_training_seconds": prior_training_seconds + time.perf_counter() - started,
             "changed_trainable_parameters": prior_changed_parameters or best_state is not None,
             "dataset_manifest_sha256": signature["dataset_manifest_sha256"],
         }
@@ -847,7 +849,8 @@ def run_transformer(args: argparse.Namespace, *, lora: bool) -> None:
         completed_epochs = epoch + 1
         if stale_epochs >= 1:
             break
-    duration = time.perf_counter() - started
+    invocation_duration = time.perf_counter() - started
+    duration = prior_training_seconds + invocation_duration
     if best_state is not None:
         model.load_state_dict(best_state)
     elif best_epoch > 0:
@@ -910,6 +913,7 @@ def run_transformer(args: argparse.Namespace, *, lora: bool) -> None:
         "total_parameters": total_parameters,
         "trainable_parameter_fraction": trainable_parameters / total_parameters,
         "training_seconds": duration,
+        "training_seconds_this_invocation": invocation_duration,
         "training_examples_per_second": len(train) * len(curves) / max(duration, 1e-9),
         "loss_curve": curves,
         "changed_trainable_parameters": changed_parameters,
