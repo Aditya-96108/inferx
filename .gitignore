@@ -26,6 +26,7 @@ npm-debug.log*
 data/raw/
 data/processed/
 artifacts/
+.cache/
 checkpoints/
 *.safetensors
 *.pt

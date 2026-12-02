@@ -50,6 +50,16 @@ InferX is an open-source, ML-assisted inference gateway intended to reduce the c
 - Start with rules and a lightweight TF-IDF plus linear model. Add transformer or parameter-efficient fine-tuning only if held-out evidence shows a worthwhile benefit under measured resource limits.
 - Treat any hosted classifier adapter as optional; verify API availability, terms, data handling, schema, reliability, cost and latency before integration.
 
+## Cloud-only transformer and heavy ML work
+
+- The participant's laptop is for lightweight development, repository work, API work and existing lightweight checks only. Never install PyTorch, CUDA, Transformers, Sentence Transformers, PEFT, ONNX Runtime or similar heavy frameworks locally. Never download pretrained weights, large datasets, model caches or training checkpoints to the laptop.
+- Run transformer training, inference profiling, model downloads and large dataset preparation only in an approved cloud notebook/runtime. The supported reproducible path is the Colab/Kaggle GPU notebook in `notebooks/`; its training CLI rejects non-hosted and non-GPU execution.
+- Never use paid cloud compute without explicit participant approval. Free-tier availability and quota are not guaranteed.
+- Keep model/data artifacts in cloud storage only. Colab Drive persistence is approved for CX-004 after interactive user authorization; Kaggle outputs may be retained through a saved notebook version. For other durable destinations, obtain participant approval. Do not commit weights, caches, credentials or private runtime data, and never download them to the laptop.
+- Keep transformer dependencies in `requirements-cloud.txt`; do not add them to default runtime/dev dependencies or lightweight CI.
+- Remote inference is opt-in. Load credentials only from environment/secret management, require TLS except loopback tests, bound timeouts and request/response sizes, redact errors, report model versions and preserve a conservative documented fallback. Never expose credentials in source, logs or API responses.
+- Apply this policy to all future InferX sessions, including inference optimization, JEV integration and deployment.
+
 ## Benchmark integrity
 
 - Keep measured, estimated, simulated and planned results explicitly labeled everywhere, including charts and README examples.

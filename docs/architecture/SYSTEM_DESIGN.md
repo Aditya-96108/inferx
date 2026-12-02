@@ -10,6 +10,8 @@ CX-003 keeps the original rules as the API default and exposes an expanded heuri
 
 CX-003B adds a third opt-in statistical adapter. It keeps confidence, ambiguity, OOD and acceptance separate at the API boundary. Unknown requests can be rejected for insufficient evidence without asserting OOD. See [ADR-0004](decisions/ADR-0004-classification-and-abstention.md).
 
+CX-004 adds an opt-in, standard-library-only remote classifier adapter. It sends bounded validated inputs to a configured HTTPS `/v1/classify` endpoint, supports environment-based bearer authentication, bounded timeouts, explicit rules fallback and model-version reporting. The local default remains `rules-v1`. `/v1/model` reports selected model ID and whether execution is local or remote; `/ready` validates local service configuration but does not probe the remote model. Training code is isolated to the cloud-only notebook and optional requirements.
+
 ## Design goals
 
 - OpenAI-compatible ingress and direct route override.
@@ -28,11 +30,11 @@ flowchart LR
     API --> Intel[Request intelligence]
     Intel --> Rules[Rule baseline]
     Intel --> ML[TF-IDF + Logistic Regression]
-    Intel --> Transformer[Optional DistilBERT / light encoder]
+    Intel --> Remote[Optional hosted transformer classifier]
     Intel --> Jev[Optional Jev adapter, gated on verification]
     Rules --> Cal[Confidence calibration + ambiguity policy]
     ML --> Cal
-    Transformer --> Cal
+    Remote --> Cal
     Jev --> Cal
     Cal --> Context[Topic-aware context selector]
     Context --> Prompt[Dynamic prompt assembly]
@@ -46,7 +48,7 @@ flowchart LR
     Trace --> Eval[Evaluation and benchmark engine]
     Offline[Offline data curation, train, calibrate, evaluate] --> Rules
     Offline --> ML
-    Offline --> Transformer
+    Cloud[Colab / Kaggle GPU: optional training only] --> Remote
     Offline --> Eval
     SDK[Developer SDK / enterprise integration] --> API
     Deploy[Packaging, CI/CD, deploy] -. ships .-> API
@@ -85,6 +87,10 @@ flowchart LR
 4. **Jev adapter:** optional implementation of the classifier interface only after confirming the intended product spelling, official API, output schema/probability semantics, data terms, latency, cost, retention and reliability. No dependency assumed.
 
 Training and threshold calibration use train/validation data only; online serving loads immutable model artifacts. Each model falls back to rules or abstention when unavailable.
+
+### Cloud-only transformer and remote-serving boundary
+
+Transformer weights, training, embedding extraction and profiling stay in a participant-approved cloud GPU runtime; the laptop and default CI remain lightweight. The remote adapter accepts only configured HTTPS endpoints (loopback HTTP is limited to tests), uses an environment secret, enforces a finite timeout and a response byte limit, validates the existing `Classification` schema, and never logs credentials or payloads. The default unavailable-service policy falls back to local `rules-v1`; deployments may choose `error`. This fallback can reduce semantic quality and is identified in the explanation. Model version is surfaced in `classifier_id` and `GET /v1/model`. No inference service is provisioned by this repository.
 
 ## Context and topic model
 

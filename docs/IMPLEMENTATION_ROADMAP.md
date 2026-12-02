@@ -1,6 +1,6 @@
 # 30-day implementation roadmap
 
-**Status:** CX-002 delivered the decision API and CX-003 published versioned statistical baselines. CX-003B built a larger dataset pipeline and evaluated confidence, abstention and source bias. Prioritize human adjudication and broader support for the rare outcomes before any production routing or transformer claims. See the [planned transformer experiment](research/TRANSFORMER_EXPERIMENT_PLAN.md).
+**Status:** CX-002 delivered the decision API; CX-003/CX-003B published versioned statistical baselines and dataset evidence. CX-004 cloud-only training infrastructure and an opt-in remote classifier adapter are complete; cloud experiments and endpoint deployment are pending. Prioritize human adjudication and broader support for rare outcomes before production routing claims. See the [cloud experiment and integration plan](research/TRANSFORMER_EXPERIMENT_PLAN.md).
 
 ## Priorities
 

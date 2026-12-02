@@ -40,3 +40,11 @@ Do not infer session model, reasoning effort, hidden tool calls, agent delegatio
 - [Measured statistical comparison and confidence curves](../benchmarks/CLASSIFICATION_V3.md)
 - [Human review instructions](../../data/classification-v3/README.md)
 - [Transformer experiment plan](../research/TRANSFORMER_EXPERIMENT_PLAN.md)
+
+## CX-004 evidence
+
+- [Session, implementation and pending cloud-run evidence](sessions/CX-004.md)
+- [Dataset limitations and pre-training risk analysis](../research/PROBLEM_ANALYSIS.md#cx-004-classification-v3-experiment-risks)
+- [Cloud execution and remote classifier configuration](../research/CLOUD_EXECUTION.md)
+- [Colab/Kaggle notebook](../../notebooks/CX004_cloud_transformers.ipynb)
+- [ADR-0005 cloud-only training and remote inference](../architecture/decisions/ADR-0005-cloud-transformers-and-remote-inference.md)

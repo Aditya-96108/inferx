@@ -100,6 +100,28 @@ uv run --locked uvicorn inferx.api:app --host 127.0.0.1 --port 8000
 
 In another window, send `{"message":"Where can I check my bank account balance?"}` to `POST /v1/route` to obtain a finance recommendation with a confidence estimate. A request with no learned features can return `abstention_reason: "no_features"` and `action: "abstain"`. Existing endpoints and the default rules remain supported. See the [comparison, curves and limitations](docs/benchmarks/CLASSIFICATION_V3.md).
 
+### CX-004 cloud-only transformer experiments
+
+Transformer packages, weights, caches and training are restricted to a Colab/Kaggle GPU runtime. Do not run the transformer notebook on the laptop.
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aditya-96108/inferx/blob/main/notebooks/CX004_cloud_transformers.ipynb)
+
+Open the [cloud execution guide](docs/research/CLOUD_EXECUTION.md) for setup and recovery instructions. The notebook includes GPU verification, a smoke test, frozen MiniLM, DistilBERT weighted/unweighted runs, LoRA, profiling and paired evaluation. Colab can persist checkpoints and reports in Google Drive after you authorize Drive mounting; Kaggle outputs persist with a saved notebook version. The result-only ZIP excludes weights and caches. Experiments are pending; no training run is claimed until its actual artifacts are generated and reviewed. CX-005 ONNX/INT8 work is deferred.
+
+For an already-hosted, authenticated InferX-compatible classifier, the API supports an explicit remote opt-in. Inject the key from a secret manager and configure an HTTPS endpoint; do not commit credentials:
+
+```powershell
+$env:INFERX_CLASSIFIER = "remote-transformer-v1"
+$env:INFERX_REMOTE_URL = "https://classifier.example/v1/classify"
+$env:INFERX_REMOTE_API_KEY = "<deployment secret>"
+$env:INFERX_REMOTE_MODEL_VERSION = "distilbert-v1"
+$env:INFERX_REMOTE_TIMEOUT_SECONDS = "2"
+$env:INFERX_REMOTE_FALLBACK = "rules-v1"
+uv run --locked uvicorn inferx.api:app --host 127.0.0.1 --port 8000
+```
+
+The adapter uses a bounded timeout and response size, validates the existing classification schema, reports the model ID at `GET /v1/model`, and falls back to local `rules-v1` by default. `INFERX_REMOTE_FALLBACK=error` disables fallback. No hosted endpoint is included or deployed. Read the [remote inference and cloud storage constraints](docs/research/CLOUD_EXECUTION.md) before connecting user data.
+
 ## Configuration and secrets
 
 Run the development service on loopback. Public exposure requires authentication, rate limits and operational controls. The API issues request IDs, validates message and body sizes, and emits decision metadata through the `inferx.decisions` logger when INFO logging is enabled. It avoids recording prompt and conversation contents. Future integrations must read credentials from environment variables or a secret manager.

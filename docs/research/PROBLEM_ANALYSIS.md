@@ -68,6 +68,20 @@ InferX should not claim invention of model routing, semantic classification, con
 - **Planned:** intended work not yet implemented.
 - **Unknown:** no sufficiently authoritative evidence or measurement yet.
 
+## CX-004: classification-v3 experiment risks
+
+The classification-v3 split is 2,412 train, 524 validation and 557 test rows. Its published manifest and benchmark are the source of counts below. Before fitting transformer candidates, treat the following as constraints on what these experiments can establish:
+
+- **Severe class imbalance:** training has only eight examples each for research, data analysis and ambiguity. Validation and test contain similarly small supports for the rare taxonomy outcomes. Weighted loss can change optimization emphasis but cannot create coverage or representative variation.
+- **Source-label confounding:** coding is principally supplied by MBPP prompts, mathematics by GSM8K questions, finance by BANKING77 plus mapped CLINC intents, general assistance by selected CLINC intents, and rare research examples by a narrow synthetic source. A model can exploit source style or task format rather than InferX domain semantics. Per-source and synthetic challenge slices are required; random row splits would not solve this.
+- **Shortcut/template leakage:** v3 cleaning groups exact matches, source identities, shared template signatures and near-duplicate text before splitting. The challenge slice is forced into test. This reduces known leakage but cannot rule out semantic paraphrase overlap or broad source cues.
+- **Domain and intent mismatch:** some upstream intent labels are mapped to InferX domains. For example, CLINC finance intents become finance and selected device actions become OOD relative to InferX's supported taxonomy. The resulting task is a deliberate product taxonomy projection, not the original publisher's intent benchmark.
+- **Context-dependent ambiguity:** only a few ambiguity examples exist and the human review file has no participant-confirmed annotations. Eight-way single-label training is retained only to compare to the historical output taxonomy. It cannot separately validate ambiguity detection, reference resolution or confidence in missing context.
+- **OOD overconfidence:** the OOD slice is built from selected intents and limited authored challenges. Softmax OOD/ambiguity class scores are not calibrated truth probabilities. ECE and risk-coverage are descriptive for this split, with temperature/acceptance selected on validation only.
+- **Human-review status:** all 128 `confirmed_label` and adjudication fields in the local review export are blank. No independent human agreement rate or adjudicated confirmatory subset exists. Never silently convert these rows into training labels.
+
+**Decision:** CX-004 does not create a synthetic v4 merely to reach a rare-class quota. The cloud notebook first runs a small engineering smoke test, then matched model experiments on the existing pinned v3 splits, explicitly labeled exploratory. To improve coverage, collect independently authored or properly licensed examples and complete blinded adjudication first; freeze a new grouped split before new model selection. A separately held-out adjudicated subset must remain untouched until final confirmation.
+
 ## Sources checked
 
 - LiteLLM routing and auto-routing docs, accessed 2026-12-02: <https://docs.litellm.ai/docs/routing>, <https://docs.litellm.ai/docs/router/learn/strategies>, <https://docs.litellm.ai/docs/proxy/auto_routing>.

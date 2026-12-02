@@ -21,3 +21,7 @@ The participant instructed Codex to preserve the original rules and benchmark, t
 ## CX-003B
 
 The pasted brief requested publication of verified historical CX-003, dataset sourcing and reproducible preparation, statistical and calibration experiments, a human review export, opt-in API integration, transformer planning and evidence. It authorized small public downloads and CPU work. New CX-003B commits, heavy frameworks, GPU rental and transformer training were outside the approval. See [CX-003B](sessions/CX-003B.md).
+
+## CX-004
+
+The participant brief requested genuine transformer comparisons and requested approval before heavy dependencies/model downloads/commits. Mid-session the participant imposed a cloud-first constraint: do not use the laptop for heavy ML, datasets or training; use free Colab/Kaggle GPU if available; never use paid compute; add cloud-ready MiniLM, DistilBERT and LoRA training plus profiling/evaluation; retain a lightweight API with secure remote inference; update `AGENTS.md`; stop before ONNX/INT8. The participant subsequently approved CX-004 persistence to Colab Drive after interactive authorization or Kaggle saved notebook output, and approved commit/push after review. The current execution prepares infrastructure only and does not claim cloud training. See [CX-004](sessions/CX-004.md).

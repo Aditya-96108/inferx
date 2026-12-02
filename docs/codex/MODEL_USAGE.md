@@ -28,3 +28,7 @@ The runtime identifies Codex as `gpt-6.2-sol`. Reasoning effort was unavailable 
 ## CX-003B
 
 Available runtime metadata identifies the Codex model as `gpt-6.2-sol`. Reasoning effort remains pending participant confirmation. Codex wrote 48 synthetic challenge examples. Scikit-learn 1.9.1 executed the measured classical models locally. No external inference or transformer training was used.
+
+## CX-004
+
+Available runtime metadata identifies the Codex model as `gpt-6.2-sol`. Reasoning effort is not exposed in the available session metadata and remains pending participant confirmation. No delegated agents or model inference services were used. Transformer training was not executed; no cloud notebook runtime was available to this session.

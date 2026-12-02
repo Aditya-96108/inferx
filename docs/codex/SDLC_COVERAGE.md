@@ -37,3 +37,7 @@ Implemented split validation, CPU training, a versioned heuristic, a JSON infere
 ## CX-003B coverage
 
 Published CX-003 after a separate reproduction, safety review and verification. Verified its remote workflow. Built and measured the CX-003B dataset and statistical classifiers locally, added an optional API adapter and prepared a participant review export. Human review and transformer implementation are pending. [CX-003B evidence](sessions/CX-003B.md)
+
+## CX-004 coverage
+
+Verified CX-003B publication and remote CI. Inspected the v3 data/risks and workstation resources. Updated `AGENTS.md` with the participant's cloud-only restriction; prepared pinned cloud-only MiniLM/DistilBERT/LoRA scripts and notebook, a standard-library remote classifier adapter, ADR and documentation. Added lightweight tests; no heavy local dependency, weight, dataset or training workload was run. Cloud training, model storage and endpoint deployment remain pending. See [CX-004 evidence](sessions/CX-004.md).

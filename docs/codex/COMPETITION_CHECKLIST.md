@@ -47,3 +47,7 @@ No item is marked competition-compliant based on this planning session.
 
 - Historical CX-003 was verified and published as `50a85ed`, with an observed successful [GitHub Actions run](https://github.com/Aditya-96108/inferx/actions/runs/46950441675).
 - The local CX-003B pipeline, benchmark and API evidence are linked in the [session record](sessions/CX-003B.md). The prepared review CSV has no participant annotations. Public deployment and submission remain pending.
+
+## CX-004 progress
+
+- Cloud-only experiment infrastructure and remote classifier adapter are prepared. No transformer training, persistent weight storage, hosted inference deployment or ONNX/INT8 experiment has occurred. Human review remains pending. See [session evidence](sessions/CX-004.md).
