@@ -29,3 +29,7 @@ Codex assisted repository/environment inspection, primary-source research, produ
 | Verification | Passed 27 automated tests, static and formatting checks, and localhost HTTP checks on Python 3.13.12 and 3.12.12. |
 | Data and benchmarking | Versioned 156 synthetic examples. Evaluated a 78-item frozen split and saved measured results. |
 | CI and release | Configured a Python 3.12 push and PR workflow. See the session record for remote verification. Public deployment and competition submission are pending. |
+
+## CX-003 coverage
+
+Implemented split validation, CPU training, a versioned heuristic, a JSON inference adapter and opt-in API configuration. Ran a reproducibility check, paired evaluation, 34 local tests, lint, static checks and CI-equivalent smoke commands. Observed remote CI success for the published CX-002 revision. CX-003 remains local. See [session evidence](sessions/CX-003.md).

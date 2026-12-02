@@ -20,3 +20,7 @@ Never substitute a model name suggested by system catalogs or a default guess. P
 | Reasoning effort | Pending participant confirmation | No setting supplied |
 | Product inference and training | None | The measured classifier was deterministic Python rules |
 | Delegated agents | None | This session used one Codex agent |
+
+## CX-003
+
+The runtime identifies Codex as `gpt-6.2-sol`. Reasoning effort was unavailable and participant confirmation was requested. Codex authored the separate synthetic training and holdout batches. The evaluated learned classifier was locally trained Logistic Regression using scikit-learn 1.9.1. No delegated agents or external inference services were used.

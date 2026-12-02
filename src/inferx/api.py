@@ -1,5 +1,7 @@
 import logging
+import os
 from collections.abc import Awaitable, Callable
+from pathlib import Path
 from typing import Annotated, Any
 from uuid import UUID, uuid4
 
@@ -10,6 +12,7 @@ from starlette.exceptions import HTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from inferx.classifier import Classifier, RuleClassifier
+from inferx.classifiers_v2 import HEURISTIC_ID, LINEAR_ID, HeuristicClassifier, LinearClassifier
 from inferx.config import Settings
 from inferx.registry import Registry
 from inferx.routing import route
@@ -159,4 +162,18 @@ def create_app(settings: Settings | None = None, classifier: Classifier | None =
     return app
 
 
-app = create_app()
+def configured_classifier() -> Classifier:
+    choice = os.getenv("INFERX_CLASSIFIER", "rules-v1")
+    if choice == "rules-v1":
+        return RuleClassifier()
+    if choice == HEURISTIC_ID:
+        return HeuristicClassifier()
+    if choice == LINEAR_ID:
+        path = os.getenv("INFERX_MODEL_PATH")
+        if not path:
+            raise ValueError("Set INFERX_MODEL_PATH to a locally trained JSON artifact")
+        return LinearClassifier.load(Path(path))
+    raise ValueError("Unsupported INFERX_CLASSIFIER setting")
+
+
+app = create_app(classifier=configured_classifier())

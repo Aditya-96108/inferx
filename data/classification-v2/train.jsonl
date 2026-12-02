@@ -1,0 +1,96 @@
+{"id":"cx3-train-coding-1","group":"cx3-train-coding-1","label":"coding","message":"Please review the Java handler for resource leaks."}
+{"id":"cx3-train-coding-2","group":"cx3-train-coding-2","label":"coding","message":"Build an HTML form with a submit handler."}
+{"id":"cx3-train-coding-3","group":"cx3-train-coding-3","label":"coding","message":"Why does my shell script split filenames on spaces?"}
+{"id":"cx3-train-coding-4","group":"cx3-train-coding-4","label":"coding","message":"Can this Ruby class yield a value to its caller?"}
+{"id":"cx3-train-coding-5","group":"cx3-train-coding-5","label":"coding","message":"Write a Kotlin function for merging intervals."}
+{"id":"cx3-train-coding-6","group":"cx3-train-coding-6","label":"coding","message":"A Docker build keeps using an old dependency layer."}
+{"id":"cx3-train-coding-7","group":"cx3-train-coding-7","label":"coding","message":"My program throws a null pointer exception on startup."}
+{"id":"cx3-train-coding-8","group":"cx3-train-coding-8","label":"coding","message":"How do I branch and tag a commit with git?"}
+{"id":"cx3-train-coding-9","group":"cx3-train-coding-9","label":"coding","message":"Refactor the React component to reuse props."}
+{"id":"cx3-train-coding-10","group":"cx3-train-coding-10","label":"coding","message":"Describe the difference between a variable and a constant in source code."}
+{"id":"cx3-train-coding-11","group":"cx3-train-coding-11","label":"coding","message":"Help me add a unit test to my backend service."}
+{"id":"cx3-train-coding-12","group":"cx3-train-coding-12","label":"coding","message":"Expose a Rust library to callers over FFI."}
+{"id":"cx3-train-finance-1","group":"cx3-train-finance-1","label":"finance","message":"Could I afford the monthly payments on a car loan?"}
+{"id":"cx3-train-finance-2","group":"cx3-train-finance-2","label":"finance","message":"Work out the return on my savings account."}
+{"id":"cx3-train-finance-3","group":"cx3-train-finance-3","label":"finance","message":"Show how to allocate savings between stocks and bonds."}
+{"id":"cx3-train-finance-4","group":"cx3-train-finance-4","label":"finance","message":"Why did the broker withhold cash from this dividend?"}
+{"id":"cx3-train-finance-5","group":"cx3-train-finance-5","label":"finance","message":"Which business expenses should go in our tax forecast?"}
+{"id":"cx3-train-finance-6","group":"cx3-train-finance-6","label":"finance","message":"How does refinancing change the total mortgage cost?"}
+{"id":"cx3-train-finance-7","group":"cx3-train-finance-7","label":"finance","message":"Compare a high yield savings account with a certificate of deposit."}
+{"id":"cx3-train-finance-8","group":"cx3-train-finance-8","label":"finance","message":"Explain gross profit and operating margin from this income statement."}
+{"id":"cx3-train-finance-9","group":"cx3-train-finance-9","label":"finance","message":"What changes in my bond portfolio if rates rise?"}
+{"id":"cx3-train-finance-10","group":"cx3-train-finance-10","label":"finance","message":"Help me estimate the cash flows of a new investment."}
+{"id":"cx3-train-finance-11","group":"cx3-train-finance-11","label":"finance","message":"What is the retirement contribution match worth?"}
+{"id":"cx3-train-finance-12","group":"cx3-train-finance-12","label":"finance","message":"What's the difference between a credit score and a bank's underwriting decision?"}
+{"id":"cx3-train-data_analysis-1","group":"cx3-train-data_analysis-1","label":"data_analysis","message":"Count unique users per date in the export."}
+{"id":"cx3-train-data_analysis-2","group":"cx3-train-data_analysis-2","label":"data_analysis","message":"Plot the distribution of session durations."}
+{"id":"cx3-train-data_analysis-3","group":"cx3-train-data_analysis-3","label":"data_analysis","message":"There are blank rows in this workbook; summarize the remaining observations."}
+{"id":"cx3-train-data_analysis-4","group":"cx3-train-data_analysis-4","label":"data_analysis","message":"Find duplicate customer IDs in the table."}
+{"id":"cx3-train-data_analysis-5","group":"cx3-train-data_analysis-5","label":"data_analysis","message":"Which store had the greatest median daily traffic?"}
+{"id":"cx3-train-data_analysis-6","group":"cx3-train-data_analysis-6","label":"data_analysis","message":"Make a grouped bar chart by month and category."}
+{"id":"cx3-train-data_analysis-7","group":"cx3-train-data_analysis-7","label":"data_analysis","message":"Clean these CSV columns and retain the original values for audit."}
+{"id":"cx3-train-data_analysis-8","group":"cx3-train-data_analysis-8","label":"data_analysis","message":"Find unusual readings in our timeseries table."}
+{"id":"cx3-train-data_analysis-9","group":"cx3-train-data_analysis-9","label":"data_analysis","message":"I need to merge two sheets into one list with one row per person."}
+{"id":"cx3-train-data_analysis-10","group":"cx3-train-data_analysis-10","label":"data_analysis","message":"Please tell me whether the observed rates vary by cohort."}
+{"id":"cx3-train-data_analysis-11","group":"cx3-train-data_analysis-11","label":"data_analysis","message":"Compare the mean and median for each group in this file."}
+{"id":"cx3-train-data_analysis-12","group":"cx3-train-data_analysis-12","label":"data_analysis","message":"Summarize inventory movements from the spreadsheet."}
+{"id":"cx3-train-research-1","group":"cx3-train-research-1","label":"research","message":"Find published evidence about the spread of invasive plants."}
+{"id":"cx3-train-research-2","group":"cx3-train-research-2","label":"research","message":"Compare estimates from peer reviewed sources about water demand."}
+{"id":"cx3-train-research-3","group":"cx3-train-research-3","label":"research","message":"Summarize the debate in the literature on reading instruction."}
+{"id":"cx3-train-research-4","group":"cx3-train-research-4","label":"research","message":"Propose a replication plan with clear sampling criteria."}
+{"id":"cx3-train-research-5","group":"cx3-train-research-5","label":"research","message":"Write inclusion criteria for a systematic review about nutrition."}
+{"id":"cx3-train-research-6","group":"cx3-train-research-6","label":"research","message":"Trace which publication introduced this account of migration."}
+{"id":"cx3-train-research-7","group":"cx3-train-research-7","label":"research","message":"Find reliable sources to verify a historical claim about ports."}
+{"id":"cx3-train-research-8","group":"cx3-train-research-8","label":"research","message":"What is the main limitation of this clinical study design?"}
+{"id":"cx3-train-research-9","group":"cx3-train-research-9","label":"research","message":"Suggest search terms for academic databases on wildlife corridors."}
+{"id":"cx3-train-research-10","group":"cx3-train-research-10","label":"research","message":"Separate the findings of the survey from its authors' interpretation."}
+{"id":"cx3-train-research-11","group":"cx3-train-research-11","label":"research","message":"What are some limitations of this interview methodology?"}
+{"id":"cx3-train-research-12","group":"cx3-train-research-12","label":"research","message":"Build a bibliography on vernacular architecture."}
+{"id":"cx3-train-mathematics-1","group":"cx3-train-mathematics-1","label":"mathematics","message":"Convert seven eighths to a decimal."}
+{"id":"cx3-train-mathematics-2","group":"cx3-train-mathematics-2","label":"mathematics","message":"Solve for x when three x plus two equals eleven."}
+{"id":"cx3-train-mathematics-3","group":"cx3-train-mathematics-3","label":"mathematics","message":"Show me how to find an area using integration."}
+{"id":"cx3-train-mathematics-4","group":"cx3-train-mathematics-4","label":"mathematics","message":"Determine whether these vectors are perpendicular."}
+{"id":"cx3-train-mathematics-5","group":"cx3-train-mathematics-5","label":"mathematics","message":"Compute the ratio of two quantities in simplest form."}
+{"id":"cx3-train-mathematics-6","group":"cx3-train-mathematics-6","label":"mathematics","message":"Give a proof by induction for the sum of odd numbers."}
+{"id":"cx3-train-mathematics-7","group":"cx3-train-mathematics-7","label":"mathematics","message":"Find the slope and intercept of a line through two points."}
+{"id":"cx3-train-mathematics-8","group":"cx3-train-mathematics-8","label":"mathematics","message":"Calculate the probability of getting exactly one head."}
+{"id":"cx3-train-mathematics-9","group":"cx3-train-mathematics-9","label":"mathematics","message":"How many different arrangements of these letters exist?"}
+{"id":"cx3-train-mathematics-10","group":"cx3-train-mathematics-10","label":"mathematics","message":"Simplify the expression with a square root in its denominator."}
+{"id":"cx3-train-mathematics-11","group":"cx3-train-mathematics-11","label":"mathematics","message":"Find the common factor shared by these integers."}
+{"id":"cx3-train-mathematics-12","group":"cx3-train-mathematics-12","label":"mathematics","message":"Derive a formula for the volume of a sphere."}
+{"id":"cx3-train-general_assistance-1","group":"cx3-train-general_assistance-1","label":"general_assistance","message":"Help me decide what to pack for a picnic."}
+{"id":"cx3-train-general_assistance-2","group":"cx3-train-general_assistance-2","label":"general_assistance","message":"Draft a reminder for our neighbor about recycling day."}
+{"id":"cx3-train-general_assistance-3","group":"cx3-train-general_assistance-3","label":"general_assistance","message":"Can you suggest activities for a family reunion?"}
+{"id":"cx3-train-general_assistance-4","group":"cx3-train-general_assistance-4","label":"general_assistance","message":"Make a rough schedule for moving apartments."}
+{"id":"cx3-train-general_assistance-5","group":"cx3-train-general_assistance-5","label":"general_assistance","message":"Give me dinner ideas that use carrots and chickpeas."}
+{"id":"cx3-train-general_assistance-6","group":"cx3-train-general_assistance-6","label":"general_assistance","message":"Rewrite this note so it sounds less abrupt."}
+{"id":"cx3-train-general_assistance-7","group":"cx3-train-general_assistance-7","label":"general_assistance","message":"What is a tactful way to decline a party invitation?"}
+{"id":"cx3-train-general_assistance-8","group":"cx3-train-general_assistance-8","label":"general_assistance","message":"Help me organize a morning routine for school."}
+{"id":"cx3-train-general_assistance-9","group":"cx3-train-general_assistance-9","label":"general_assistance","message":"Prepare a checklist for guests staying overnight."}
+{"id":"cx3-train-general_assistance-10","group":"cx3-train-general_assistance-10","label":"general_assistance","message":"How do I remove a coffee stain from a cloth napkin?"}
+{"id":"cx3-train-general_assistance-11","group":"cx3-train-general_assistance-11","label":"general_assistance","message":"Write a short thank you card to a volunteer."}
+{"id":"cx3-train-general_assistance-12","group":"cx3-train-general_assistance-12","label":"general_assistance","message":"Suggest a simple game for a team gathering."}
+{"id":"cx3-train-ambiguous-1","group":"cx3-train-ambiguous-1","label":"ambiguous","message":"Can you handle the one we spoke about yesterday?"}
+{"id":"cx3-train-ambiguous-2","group":"cx3-train-ambiguous-2","label":"ambiguous","message":"Make it more accurate now."}
+{"id":"cx3-train-ambiguous-3","group":"cx3-train-ambiguous-3","label":"ambiguous","message":"Add this to the other one."}
+{"id":"cx3-train-ambiguous-4","group":"cx3-train-ambiguous-4","label":"ambiguous","message":"What would the second approach give us?"}
+{"id":"cx3-train-ambiguous-5","group":"cx3-train-ambiguous-5","label":"ambiguous","message":"Use the cheaper option from before."}
+{"id":"cx3-train-ambiguous-6","group":"cx3-train-ambiguous-6","label":"ambiguous","message":"That one needs to be fixed before tomorrow."}
+{"id":"cx3-train-ambiguous-7","group":"cx3-train-ambiguous-7","label":"ambiguous","message":"Draft a household budget and implement a Java app to enforce it."}
+{"id":"cx3-train-ambiguous-8","group":"cx3-train-ambiguous-8","label":"ambiguous","message":"Prove the formula and design a survey to test whether users understand it."}
+{"id":"cx3-train-ambiguous-9","group":"cx3-train-ambiguous-9","label":"ambiguous","message":"Rewrite the invitation and calculate the tax on the venue bill."}
+{"id":"cx3-train-ambiguous-10","group":"cx3-train-ambiguous-10","label":"ambiguous","message":"Find citations and create a spreadsheet showing the underlying counts."}
+{"id":"cx3-train-ambiguous-11","group":"cx3-train-ambiguous-11","label":"ambiguous","message":"Which version should we pick?"}
+{"id":"cx3-train-ambiguous-12","group":"cx3-train-ambiguous-12","label":"ambiguous","message":"Apply the change from the previous discussion."}
+{"id":"cx3-train-ood-1","group":"cx3-train-ood-1","label":"ood","message":"Device boot complete, channel 9."}
+{"id":"cx3-train-ood-2","group":"cx3-train-ood-2","label":"ood","message":"[audio signal ended]"}
+{"id":"cx3-train-ood-3","group":"cx3-train-ood-3","label":"ood","message":"0x00F1 0xB003"}
+{"id":"cx3-train-ood-4","group":"cx3-train-ood-4","label":"ood","message":"Door unlocked successfully."}
+{"id":"cx3-train-ood-5","group":"cx3-train-ood-5","label":"ood","message":"Machine 6 relay event: 17"}
+{"id":"cx3-train-ood-6","group":"cx3-train-ood-6","label":"ood","message":"--- pending transfer ---"}
+{"id":"cx3-train-ood-7","group":"cx3-train-ood-7","label":"ood","message":"camera_3.online=true"}
+{"id":"cx3-train-ood-8","group":"cx3-train-ood-8","label":"ood","message":"◼◼◼"}
+{"id":"cx3-train-ood-9","group":"cx3-train-ood-9","label":"ood","message":"EVENT start 0129"}
+{"id":"cx3-train-ood-10","group":"cx3-train-ood-10","label":"ood","message":"{status: idle}"}
+{"id":"cx3-train-ood-11","group":"cx3-train-ood-11","label":"ood","message":"[unrecognized binary payload]"}
+{"id":"cx3-train-ood-12","group":"cx3-train-ood-12","label":"ood","message":"Entry scan complete."}

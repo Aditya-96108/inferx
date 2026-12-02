@@ -2,7 +2,7 @@
 
 InferX is a planned, open-source AI inference gateway exploring how request classification, context selection, model routing, orchestration and selective verification can work together to reduce the cost and latency of successful AI tasks while maintaining measured output quality.
 
-**Status:** CX-002 provides a local classification and routing API, a synthetic dataset and a measured rules benchmark. The API returns routing recommendations. Provider execution, tool execution and chat completions are planned.
+**Status:** InferX provides a local classification and routing API, two versioned heuristic baselines and an optional CPU-trained text classifier. The API returns routing recommendations. Provider execution, tool execution and chat completions are planned.
 
 ## Why explore this?
 
@@ -53,6 +53,29 @@ uv run --locked python -m experiments.evaluate --split frozen --repeats 20 --jso
 ```
 
 See the [Python 3.12 benchmark and error analysis](docs/benchmarks/BASELINE_RESULTS_PY312.md), [original Python 3.13 report](docs/benchmarks/BASELINE_RESULTS.md), and [dataset](data/baseline-v1/README.md). Set `UV_PROJECT_ENVIRONMENT` in each PowerShell session to use the same isolated environment.
+
+## Train and compare CPU classifiers
+
+Run from the repository root with the locked development dependencies.
+
+```powershell
+$env:UV_PROJECT_ENVIRONMENT = ".venv-py312"
+$env:OPENBLAS_NUM_THREADS = "1"
+$env:OMP_NUM_THREADS = "1"
+uv sync --locked --python 3.12
+uv run --locked python -m experiments.train_classifier
+uv run --locked python -m experiments.compare_classifiers --repeats 30 --output artifacts/comparison.json
+```
+
+Use the trained classifier in the same classification and routing endpoints:
+
+```powershell
+$env:INFERX_CLASSIFIER = "tfidf-logreg-v1"
+$env:INFERX_MODEL_PATH = "artifacts/tfidf-logreg-v1.json"
+uv run --locked uvicorn inferx.api:app --host 127.0.0.1 --port 8000
+```
+
+Use `heuristic-v2` for the expanded phrase rules, or `rules-v1` for the original default. Training and scoring are offline. Serving the exported JSON requires only the existing API dependencies. See the [paired benchmark](docs/benchmarks/CLASSIFICATION_V2.md), [dataset](data/classification-v2/README.md) and [model card](docs/architecture/CLASSIFIER_MODEL_CARD.md).
 
 ## Configuration and secrets
 

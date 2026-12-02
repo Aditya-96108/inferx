@@ -26,4 +26,9 @@ Do not infer session model, reasoning effort, hidden tool calls, agent delegatio
 | Python 3.12 local verification | [CX-002 session](sessions/CX-002.md), [measured rerun and error analysis](../benchmarks/BASELINE_RESULTS_PY312.md) |
 | GitHub Actions | [Workflow](../../.github/workflows/ci.yml). See the session record for remote observations. |
 
-The status table above records CX-001. The current checkout includes the CX-002 decisions API and offline evaluation.
+## CX-003 evidence
+
+- [Session and verification commands](sessions/CX-003.md)
+- [Paired benchmark and raw predictions](../benchmarks/CLASSIFICATION_V2.md)
+- [Model card](../architecture/CLASSIFIER_MODEL_CARD.md)
+- [Dataset and leakage boundaries](../../data/classification-v2/README.md)

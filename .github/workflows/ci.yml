@@ -7,6 +7,9 @@ permissions:
 
 jobs:
   baseline:
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
@@ -24,3 +27,5 @@ jobs:
       - run: uv run --locked mypy
       - run: uv run --locked pytest
       - run: uv run --locked python -m experiments.evaluate --split dev --repeats 1
+      - run: uv run --locked python -m experiments.train_classifier
+      - run: uv run --locked python -m experiments.compare_classifiers --repeats 1 --output artifacts/ci-comparison.json

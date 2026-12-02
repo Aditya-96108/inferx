@@ -1,0 +1,64 @@
+{"id":"cx3-holdout-coding-1","group":"cx3-holdout-coding-1","label":"coding","message":"Why is a React repaint happening after every keystroke?"}
+{"id":"cx3-holdout-coding-2","group":"cx3-holdout-coding-2","label":"coding","message":"The build accepts my module at runtime but mypy says its stub is missing."}
+{"id":"cx3-holdout-coding-3","group":"cx3-holdout-coding-3","label":"coding","message":"Translate this JavaScript promise chain to async/await without changing error propagation."}
+{"id":"cx3-holdout-coding-4","group":"cx3-holdout-coding-4","label":"coding","message":"Our CI runner lost execute permission on the script after checkout; where should I check?"}
+{"id":"cx3-holdout-coding-5","group":"cx3-holdout-coding-5","label":"coding","message":"The compiler links locally but fails to resolve the symbol on ARM."}
+{"id":"cx3-holdout-coding-6","group":"cx3-holdout-coding-6","label":"coding","message":"Explain why two concurrent writes to the same queue can race."}
+{"id":"cx3-holdout-coding-7","group":"cx3-holdout-coding-7","label":"coding","message":"Add a retry policy to the Python worker that stops on permanent failures."}
+{"id":"cx3-holdout-coding-8","group":"cx3-holdout-coding-8","label":"coding","message":"We can reproduce this exception after the third request, but the browser console stays quiet."}
+{"id":"cx3-holdout-finance-1","group":"cx3-holdout-finance-1","label":"finance","message":"My employer offers two vesting schedules. How should I compare their present values?"}
+{"id":"cx3-holdout-finance-2","group":"cx3-holdout-finance-2","label":"finance","message":"Should the central bank's rate decision change how I think about holding bonds?"}
+{"id":"cx3-holdout-finance-3","group":"cx3-holdout-finance-3","label":"finance","message":"The lender quoted 8% APR and a separate origination fee. What will I actually pay?"}
+{"id":"cx3-holdout-finance-4","group":"cx3-holdout-finance-4","label":"finance","message":"Explain why a stock buyback is sometimes preferred to a cash dividend."}
+{"id":"cx3-holdout-finance-5","group":"cx3-holdout-finance-5","label":"finance","message":"We invoice in euros and pay suppliers in rupees. How can we limit exchange-rate exposure?"}
+{"id":"cx3-holdout-finance-6","group":"cx3-holdout-finance-6","label":"finance","message":"Which numbers would tell me whether a retailer can cover next quarter's short-term liabilities?"}
+{"id":"cx3-holdout-finance-7","group":"cx3-holdout-finance-7","label":"finance","message":"Reconcile the cash-flow forecast after we change debt maturity from December to June."}
+{"id":"cx3-holdout-finance-8","group":"cx3-holdout-finance-8","label":"finance","message":"What does the prepayment penalty mean if I refinance the loan next year?"}
+{"id":"cx3-holdout-data_analysis-1","group":"cx3-holdout-data_analysis-1","label":"data_analysis","message":"One city changed its reporting unit midyear. Normalize the measurements, then chart monthly totals."}
+{"id":"cx3-holdout-data_analysis-2","group":"cx3-holdout-data_analysis-2","label":"data_analysis","message":"This export has one record per order line. How do I count buyers without double-counting?"}
+{"id":"cx3-holdout-data_analysis-3","group":"cx3-holdout-data_analysis-3","label":"data_analysis","message":"Break down the conversion-rate shift by device, and flag segments with too few visits."}
+{"id":"cx3-holdout-data_analysis-4","group":"cx3-holdout-data_analysis-4","label":"data_analysis","message":"I have three cohorts in the CSV. Report their spread using the same bins."}
+{"id":"cx3-holdout-data_analysis-5","group":"cx3-holdout-data_analysis-5","label":"data_analysis","message":"Find which sensor changed its baseline, using the first week as the reference period."}
+{"id":"cx3-holdout-data_analysis-6","group":"cx3-holdout-data_analysis-6","label":"data_analysis","message":"Compare response times across branches after excluding closures and holidays."}
+{"id":"cx3-holdout-data_analysis-7","group":"cx3-holdout-data_analysis-7","label":"data_analysis","message":"Give me the weekly median from this table, but treat a missing observation differently from a recorded zero."}
+{"id":"cx3-holdout-data_analysis-8","group":"cx3-holdout-data_analysis-8","label":"data_analysis","message":"Count distinct invoice IDs in the export and flag IDs shared by two shops."}
+{"id":"cx3-holdout-research-1","group":"cx3-holdout-research-1","label":"research","message":"Find peer-reviewed reports that measured the impact of night lighting on migratory birds."}
+{"id":"cx3-holdout-research-2","group":"cx3-holdout-research-2","label":"research","message":"What evidence would let me distinguish measurement bias from a real difference between populations?"}
+{"id":"cx3-holdout-research-3","group":"cx3-holdout-research-3","label":"research","message":"Draft a protocol for grading the quality of papers about cooling pavements."}
+{"id":"cx3-holdout-research-4","group":"cx3-holdout-research-4","label":"research","message":"Trace the origin of this quotation, since the two sources attribute it to different people."}
+{"id":"cx3-holdout-research-5","group":"cx3-holdout-research-5","label":"research","message":"Would a crossover design answer my question about screen brightness and reading speed?"}
+{"id":"cx3-holdout-research-6","group":"cx3-holdout-research-6","label":"research","message":"Document your search strategy so another reviewer can reproduce the result."}
+{"id":"cx3-holdout-research-7","group":"cx3-holdout-research-7","label":"research","message":"How would I synthesize conflicting accounts from archival interviews?"}
+{"id":"cx3-holdout-research-8","group":"cx3-holdout-research-8","label":"research","message":"Separate the evidence from speculation in these studies on pavement wear."}
+{"id":"cx3-holdout-mathematics-1","group":"cx3-holdout-mathematics-1","label":"mathematics","message":"Without expanding every term, establish whether this polynomial is divisible by x plus one."}
+{"id":"cx3-holdout-mathematics-2","group":"cx3-holdout-mathematics-2","label":"mathematics","message":"Compute the chance of drawing two blue tiles without replacement."}
+{"id":"cx3-holdout-mathematics-3","group":"cx3-holdout-mathematics-3","label":"mathematics","message":"Derive the derivative of the inverse mapping from the definition."}
+{"id":"cx3-holdout-mathematics-4","group":"cx3-holdout-mathematics-4","label":"mathematics","message":"Is the graph bipartite? Give a proof that covers all possible odd cycles."}
+{"id":"cx3-holdout-mathematics-5","group":"cx3-holdout-mathematics-5","label":"mathematics","message":"If three pipes fill one tank in different times, how long do they take together?"}
+{"id":"cx3-holdout-mathematics-6","group":"cx3-holdout-mathematics-6","label":"mathematics","message":"Show whether the operation is associative before assuming we can regroup."}
+{"id":"cx3-holdout-mathematics-7","group":"cx3-holdout-mathematics-7","label":"mathematics","message":"Find the integer solutions to both inequalities in the system."}
+{"id":"cx3-holdout-mathematics-8","group":"cx3-holdout-mathematics-8","label":"mathematics","message":"Explain why reflecting twice across intersecting lines is a rotation."}
+{"id":"cx3-holdout-general_assistance-1","group":"cx3-holdout-general_assistance-1","label":"general_assistance","message":"Help me phrase a boundary with a friend who keeps borrowing my things."}
+{"id":"cx3-holdout-general_assistance-2","group":"cx3-holdout-general_assistance-2","label":"general_assistance","message":"Plan a quiet weekend in town for one adult who cannot walk far."}
+{"id":"cx3-holdout-general_assistance-3","group":"cx3-holdout-general_assistance-3","label":"general_assistance","message":"Can you draft a handover note for the volunteer who takes my shift?"}
+{"id":"cx3-holdout-general_assistance-4","group":"cx3-holdout-general_assistance-4","label":"general_assistance","message":"Give me a recipe that uses leftover cooked rice and no eggs."}
+{"id":"cx3-holdout-general_assistance-5","group":"cx3-holdout-general_assistance-5","label":"general_assistance","message":"What should I bring to a daytime wedding where rain is forecast?"}
+{"id":"cx3-holdout-general_assistance-6","group":"cx3-holdout-general_assistance-6","label":"general_assistance","message":"I have ten minutes before guests arrive. Help me prioritize tidying up."}
+{"id":"cx3-holdout-general_assistance-7","group":"cx3-holdout-general_assistance-7","label":"general_assistance","message":"How can I encourage two colleagues to agree on meeting etiquette?"}
+{"id":"cx3-holdout-general_assistance-8","group":"cx3-holdout-general_assistance-8","label":"general_assistance","message":"Rewrite this email to a building manager so the request is direct but courteous."}
+{"id":"cx3-holdout-ambiguous-1","group":"cx3-holdout-ambiguous-1","label":"ambiguous","message":"Can we move that one to Friday?","recent_context":["We discussed moving the migration and the neighborhood cleanup. No priority was set."]}
+{"id":"cx3-holdout-ambiguous-2","group":"cx3-holdout-ambiguous-2","label":"ambiguous","message":"Leave the second part alone, but redo the rest.","recent_context":["The user listed a graph and an event plan; both were edited in the last turn."]}
+{"id":"cx3-holdout-ambiguous-3","group":"cx3-holdout-ambiguous-3","label":"ambiguous","message":"I need both a working SQL query and an explanation of whether the findings support a systematic review. Which can you deliver?"}
+{"id":"cx3-holdout-ambiguous-4","group":"cx3-holdout-ambiguous-4","label":"ambiguous","message":"Plan the party and determine whether the venue tax has been accounted for correctly."}
+{"id":"cx3-holdout-ambiguous-5","group":"cx3-holdout-ambiguous-5","label":"ambiguous","message":"Can you handle whichever option we ruled out earlier?"}
+{"id":"cx3-holdout-ambiguous-6","group":"cx3-holdout-ambiguous-6","label":"ambiguous","message":"Is tomorrow realistic for it?","recent_context":["Two deadlines were considered, for a grant submission and a bug fix."]}
+{"id":"cx3-holdout-ambiguous-7","group":"cx3-holdout-ambiguous-7","label":"ambiguous","message":"Please prove the bounds and implement a library that applies them."}
+{"id":"cx3-holdout-ambiguous-8","group":"cx3-holdout-ambiguous-8","label":"ambiguous","message":"Make the remaining items agree with the earlier version."}
+{"id":"cx3-holdout-ood-1","group":"cx3-holdout-ood-1","label":"ood","message":"Turn off the irrigation valve now."}
+{"id":"cx3-holdout-ood-2","group":"cx3-holdout-ood-2","label":"ood","message":"Pager feed: replayed record terminated."}
+{"id":"cx3-holdout-ood-3","group":"cx3-holdout-ood-3","label":"ood","message":"Can you hear the ultrasonic signal from the meter?"}
+{"id":"cx3-holdout-ood-4","group":"cx3-holdout-ood-4","label":"ood","message":"Run elevator service mode; confirm the panel physically resets."}
+{"id":"cx3-holdout-ood-5","group":"cx3-holdout-ood-5","label":"ood","message":"Device name finance-console, heartbeat recovered after timeout."}
+{"id":"cx3-holdout-ood-6","group":"cx3-holdout-ood-6","label":"ood","message":"Translate the sentence in the audio playing beside me."}
+{"id":"cx3-holdout-ood-7","group":"cx3-holdout-ood-7","label":"ood","message":"badge-reader: awaiting physical credential"}
+{"id":"cx3-holdout-ood-8","group":"cx3-holdout-ood-8","label":"ood","message":"Mark the sealed package delivered in the courier tracking system."}

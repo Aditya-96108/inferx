@@ -1,0 +1,1475 @@
+{
+  "dataset": "classification-v2",
+  "train_sha256": "b9120b233c44d808349d940f150688d02cc78edafe6233b2d7b02f6b9c49424a",
+  "holdout_sha256": "5fcdb9ca5aea8af0a5f214b32b736ed27eb8fa5099b604bceab9a4d035492a11",
+  "artifact_sha256": "bf2e89a5cac97098aed2e445e0aed44672d950dbc4f385bbcd690ef78b743be3",
+  "artifact_bytes": 215869,
+  "source_sha256": {
+    "src/inferx/classifier.py": "395209eaa8353fc552a1803c564da80e290465629eb9e0427c9607a833482762",
+    "src/inferx/classifiers_v2.py": "f1a74dd49d0a6541691be9f7dc8d5c549279c4e49b2daa4fac5712ae9ddce299",
+    "experiments/dataset_v2.py": "7c6b32b13f95e307bed8dc60ece8706f7dbdae3b5afcfc7c377070fd09076544",
+    "experiments/train_classifier.py": "a569df9a1b0d88f21dc67788fd8e176846816c70f49b269c1733793defc93150",
+    "experiments/compare_classifiers.py": "c44fdf23c3b0fa57d6dacef583ab56475cab0df1e33a8f1202ba934a5f8fd705",
+    "uv.lock": "68c54c7fd3de64fa20c05b126d49435a476ac60780deea47871e224463b70c3d"
+  },
+  "python": "3.12.12",
+  "scikit_learn": "1.9.1",
+  "evaluated_at_utc": "2026-12-02T19:12:12.792118+00:00",
+  "hardware": {
+    "os": "Windows",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 16
+  },
+  "config": {
+    "seed": 73,
+    "C": 4.0,
+    "max_iter": 1000,
+    "repeats": 30,
+    "warmup_per_example": 1,
+    "concurrency": 1,
+    "p95": "nearest_rank"
+  },
+  "models": {
+    "rules-v1": {
+      "metrics": {
+        "count": 64,
+        "single_domain_accuracy": 0.25,
+        "macro_f1": 0.34266347687400317,
+        "per_class": {
+          "coding": {
+            "precision": 0.6666666666666666,
+            "recall": 0.25,
+            "f1": 0.36363636363636365,
+            "support": 8
+          },
+          "finance": {
+            "precision": 0.6666666666666666,
+            "recall": 0.25,
+            "f1": 0.36363636363636365,
+            "support": 8
+          },
+          "data_analysis": {
+            "precision": 1.0,
+            "recall": 0.125,
+            "f1": 0.2222222222222222,
+            "support": 8
+          },
+          "research": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 8
+          },
+          "mathematics": {
+            "precision": 1.0,
+            "recall": 0.125,
+            "f1": 0.2222222222222222,
+            "support": 8
+          },
+          "general_assistance": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4,
+            "support": 8
+          },
+          "ambiguous": {
+            "precision": 1.0,
+            "recall": 0.125,
+            "f1": 0.2222222222222222,
+            "support": 8
+          },
+          "ood": {
+            "precision": 0.16326530612244897,
+            "recall": 1.0,
+            "f1": 0.2807017543859649,
+            "support": 8
+          }
+        },
+        "confusion_matrix": {
+          "coding": {
+            "coding": 2,
+            "finance": 0,
+            "data_analysis": 0,
+            "research": 0,
+            "mathematics": 0,
+            "general_assistance": 0,
+            "ambiguous": 0,
+            "ood": 6
+          },
+          "finance": {
+            "coding": 0,
+            "finance": 2,
+            "data_analysis": 0,
+            "research": 0,
+            "mathematics": 0,
+            "general_assistance": 0,
+            "ambiguous": 0,
+            "ood": 6
+          },
+          "data_analysis": {
+            "coding": 0,
+            "finance": 0,
+            "data_analysis": 1,
+            "research": 0,
+            "mathematics": 0,
+            "general_assistance": 0,
+            "ambiguous": 0,
+            "ood": 7
+          },
+          "research": {
+            "coding": 0,
+            "finance": 0,
+            "data_analysis": 0,
+            "research": 4,
+            "mathematics": 0,
+            "general_assistance": 0,
+            "ambiguous": 0,
+            "ood": 4
+          },
+          "mathematics": {
+            "coding": 0,
+            "finance": 0,
+            "data_analysis": 0,
+            "research": 0,
+            "mathematics": 1,
+            "general_assistance": 0,
+            "ambiguous": 0,
+            "ood": 7
+          },
+          "general_assistance": {
+            "coding": 0,
+            "finance": 0,
+            "data_analysis": 0,
+            "research": 0,
+            "mathematics": 0,
+            "general_assistance": 2,
+            "ambiguous": 0,
+            "ood": 6
+          },
+          "ambiguous": {
+            "coding": 1,
+            "finance": 1,
+            "data_analysis": 0,
+            "research": 0,
+            "mathematics": 0,
+            "general_assistance": 0,
+            "ambiguous": 1,
+            "ood": 5
+          },
+          "ood": {
+            "coding": 0,
+            "finance": 0,
+            "data_analysis": 0,
+            "research": 0,
+            "mathematics": 0,
+            "general_assistance": 0,
+            "ambiguous": 0,
+            "ood": 8
+          }
+        },
+        "ambiguity_detection": {
+          "precision": 1.0,
+          "recall": 0.125,
+          "f1": 0.2222222222222222,
+          "support": 8
+        },
+        "out_of_domain_detection": {
+          "precision": 0.16326530612244897,
+          "recall": 1.0,
+          "f1": 0.2807017543859649,
+          "support": 8
+        },
+        "abstention_rate": 0.78125,
+        "non_abstained_accuracy": 0.8571428571428571
+      },
+      "classifier_latency": {
+        "mean_ms": 0.0285090625,
+        "median_ms": 0.0282,
+        "p95_ms": 0.0385
+      },
+      "predictions": [
+        {
+          "id": "cx3-holdout-coding-1",
+          "expected": "coding",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-coding-2",
+          "expected": "coding",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-coding-3",
+          "expected": "coding",
+          "prediction": "coding"
+        },
+        {
+          "id": "cx3-holdout-coding-4",
+          "expected": "coding",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-coding-5",
+          "expected": "coding",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-coding-6",
+          "expected": "coding",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-coding-7",
+          "expected": "coding",
+          "prediction": "coding"
+        },
+        {
+          "id": "cx3-holdout-coding-8",
+          "expected": "coding",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-finance-1",
+          "expected": "finance",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-finance-2",
+          "expected": "finance",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-finance-3",
+          "expected": "finance",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-finance-4",
+          "expected": "finance",
+          "prediction": "finance"
+        },
+        {
+          "id": "cx3-holdout-finance-5",
+          "expected": "finance",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-finance-6",
+          "expected": "finance",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-finance-7",
+          "expected": "finance",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-finance-8",
+          "expected": "finance",
+          "prediction": "finance"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-1",
+          "expected": "data_analysis",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-2",
+          "expected": "data_analysis",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-3",
+          "expected": "data_analysis",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-4",
+          "expected": "data_analysis",
+          "prediction": "data_analysis"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-5",
+          "expected": "data_analysis",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-6",
+          "expected": "data_analysis",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-7",
+          "expected": "data_analysis",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-8",
+          "expected": "data_analysis",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-research-1",
+          "expected": "research",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-research-2",
+          "expected": "research",
+          "prediction": "research"
+        },
+        {
+          "id": "cx3-holdout-research-3",
+          "expected": "research",
+          "prediction": "research"
+        },
+        {
+          "id": "cx3-holdout-research-4",
+          "expected": "research",
+          "prediction": "research"
+        },
+        {
+          "id": "cx3-holdout-research-5",
+          "expected": "research",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-research-6",
+          "expected": "research",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-research-7",
+          "expected": "research",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-research-8",
+          "expected": "research",
+          "prediction": "research"
+        },
+        {
+          "id": "cx3-holdout-mathematics-1",
+          "expected": "mathematics",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-mathematics-2",
+          "expected": "mathematics",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-mathematics-3",
+          "expected": "mathematics",
+          "prediction": "mathematics"
+        },
+        {
+          "id": "cx3-holdout-mathematics-4",
+          "expected": "mathematics",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-mathematics-5",
+          "expected": "mathematics",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-mathematics-6",
+          "expected": "mathematics",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-mathematics-7",
+          "expected": "mathematics",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-mathematics-8",
+          "expected": "mathematics",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-1",
+          "expected": "general_assistance",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-2",
+          "expected": "general_assistance",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-3",
+          "expected": "general_assistance",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-4",
+          "expected": "general_assistance",
+          "prediction": "general_assistance"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-5",
+          "expected": "general_assistance",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-6",
+          "expected": "general_assistance",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-7",
+          "expected": "general_assistance",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-8",
+          "expected": "general_assistance",
+          "prediction": "general_assistance"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-1",
+          "expected": "ambiguous",
+          "prediction": "ambiguous"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-2",
+          "expected": "ambiguous",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-3",
+          "expected": "ambiguous",
+          "prediction": "coding"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-4",
+          "expected": "ambiguous",
+          "prediction": "finance"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-5",
+          "expected": "ambiguous",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-6",
+          "expected": "ambiguous",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-7",
+          "expected": "ambiguous",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-8",
+          "expected": "ambiguous",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ood-1",
+          "expected": "ood",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ood-2",
+          "expected": "ood",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ood-3",
+          "expected": "ood",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ood-4",
+          "expected": "ood",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ood-5",
+          "expected": "ood",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ood-6",
+          "expected": "ood",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ood-7",
+          "expected": "ood",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ood-8",
+          "expected": "ood",
+          "prediction": "ood"
+        }
+      ]
+    },
+    "heuristic-v2": {
+      "metrics": {
+        "count": 64,
+        "single_domain_accuracy": 0.375,
+        "macro_f1": 0.48656417112299466,
+        "per_class": {
+          "coding": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 8
+          },
+          "finance": {
+            "precision": 0.75,
+            "recall": 0.375,
+            "f1": 0.5,
+            "support": 8
+          },
+          "data_analysis": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4,
+            "support": 8
+          },
+          "research": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 8
+          },
+          "mathematics": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4,
+            "support": 8
+          },
+          "general_assistance": {
+            "precision": 1.0,
+            "recall": 0.375,
+            "f1": 0.5454545454545454,
+            "support": 8
+          },
+          "ambiguous": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4,
+            "support": 8
+          },
+          "ood": {
+            "precision": 0.18604651162790697,
+            "recall": 1.0,
+            "f1": 0.3137254901960784,
+            "support": 8
+          }
+        },
+        "confusion_matrix": {
+          "coding": {
+            "coding": 4,
+            "finance": 0,
+            "data_analysis": 0,
+            "research": 0,
+            "mathematics": 0,
+            "general_assistance": 0,
+            "ambiguous": 0,
+            "ood": 4
+          },
+          "finance": {
+            "coding": 0,
+            "finance": 3,
+            "data_analysis": 0,
+            "research": 0,
+            "mathematics": 0,
+            "general_assistance": 0,
+            "ambiguous": 0,
+            "ood": 5
+          },
+          "data_analysis": {
+            "coding": 0,
+            "finance": 0,
+            "data_analysis": 2,
+            "research": 0,
+            "mathematics": 0,
+            "general_assistance": 0,
+            "ambiguous": 0,
+            "ood": 6
+          },
+          "research": {
+            "coding": 0,
+            "finance": 0,
+            "data_analysis": 0,
+            "research": 4,
+            "mathematics": 0,
+            "general_assistance": 0,
+            "ambiguous": 0,
+            "ood": 4
+          },
+          "mathematics": {
+            "coding": 0,
+            "finance": 0,
+            "data_analysis": 0,
+            "research": 0,
+            "mathematics": 2,
+            "general_assistance": 0,
+            "ambiguous": 0,
+            "ood": 6
+          },
+          "general_assistance": {
+            "coding": 0,
+            "finance": 0,
+            "data_analysis": 0,
+            "research": 0,
+            "mathematics": 0,
+            "general_assistance": 3,
+            "ambiguous": 0,
+            "ood": 5
+          },
+          "ambiguous": {
+            "coding": 0,
+            "finance": 1,
+            "data_analysis": 0,
+            "research": 0,
+            "mathematics": 0,
+            "general_assistance": 0,
+            "ambiguous": 2,
+            "ood": 5
+          },
+          "ood": {
+            "coding": 0,
+            "finance": 0,
+            "data_analysis": 0,
+            "research": 0,
+            "mathematics": 0,
+            "general_assistance": 0,
+            "ambiguous": 0,
+            "ood": 8
+          }
+        },
+        "ambiguity_detection": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 8
+        },
+        "out_of_domain_detection": {
+          "precision": 0.18604651162790697,
+          "recall": 1.0,
+          "f1": 0.3137254901960784,
+          "support": 8
+        },
+        "abstention_rate": 0.703125,
+        "non_abstained_accuracy": 0.9473684210526315
+      },
+      "classifier_latency": {
+        "mean_ms": 0.04115421875,
+        "median_ms": 0.0408,
+        "p95_ms": 0.0556
+      },
+      "predictions": [
+        {
+          "id": "cx3-holdout-coding-1",
+          "expected": "coding",
+          "prediction": "coding"
+        },
+        {
+          "id": "cx3-holdout-coding-2",
+          "expected": "coding",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-coding-3",
+          "expected": "coding",
+          "prediction": "coding"
+        },
+        {
+          "id": "cx3-holdout-coding-4",
+          "expected": "coding",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-coding-5",
+          "expected": "coding",
+          "prediction": "coding"
+        },
+        {
+          "id": "cx3-holdout-coding-6",
+          "expected": "coding",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-coding-7",
+          "expected": "coding",
+          "prediction": "coding"
+        },
+        {
+          "id": "cx3-holdout-coding-8",
+          "expected": "coding",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-finance-1",
+          "expected": "finance",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-finance-2",
+          "expected": "finance",
+          "prediction": "finance"
+        },
+        {
+          "id": "cx3-holdout-finance-3",
+          "expected": "finance",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-finance-4",
+          "expected": "finance",
+          "prediction": "finance"
+        },
+        {
+          "id": "cx3-holdout-finance-5",
+          "expected": "finance",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-finance-6",
+          "expected": "finance",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-finance-7",
+          "expected": "finance",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-finance-8",
+          "expected": "finance",
+          "prediction": "finance"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-1",
+          "expected": "data_analysis",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-2",
+          "expected": "data_analysis",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-3",
+          "expected": "data_analysis",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-4",
+          "expected": "data_analysis",
+          "prediction": "data_analysis"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-5",
+          "expected": "data_analysis",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-6",
+          "expected": "data_analysis",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-7",
+          "expected": "data_analysis",
+          "prediction": "data_analysis"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-8",
+          "expected": "data_analysis",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-research-1",
+          "expected": "research",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-research-2",
+          "expected": "research",
+          "prediction": "research"
+        },
+        {
+          "id": "cx3-holdout-research-3",
+          "expected": "research",
+          "prediction": "research"
+        },
+        {
+          "id": "cx3-holdout-research-4",
+          "expected": "research",
+          "prediction": "research"
+        },
+        {
+          "id": "cx3-holdout-research-5",
+          "expected": "research",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-research-6",
+          "expected": "research",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-research-7",
+          "expected": "research",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-research-8",
+          "expected": "research",
+          "prediction": "research"
+        },
+        {
+          "id": "cx3-holdout-mathematics-1",
+          "expected": "mathematics",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-mathematics-2",
+          "expected": "mathematics",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-mathematics-3",
+          "expected": "mathematics",
+          "prediction": "mathematics"
+        },
+        {
+          "id": "cx3-holdout-mathematics-4",
+          "expected": "mathematics",
+          "prediction": "mathematics"
+        },
+        {
+          "id": "cx3-holdout-mathematics-5",
+          "expected": "mathematics",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-mathematics-6",
+          "expected": "mathematics",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-mathematics-7",
+          "expected": "mathematics",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-mathematics-8",
+          "expected": "mathematics",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-1",
+          "expected": "general_assistance",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-2",
+          "expected": "general_assistance",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-3",
+          "expected": "general_assistance",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-4",
+          "expected": "general_assistance",
+          "prediction": "general_assistance"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-5",
+          "expected": "general_assistance",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-6",
+          "expected": "general_assistance",
+          "prediction": "general_assistance"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-7",
+          "expected": "general_assistance",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-8",
+          "expected": "general_assistance",
+          "prediction": "general_assistance"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-1",
+          "expected": "ambiguous",
+          "prediction": "ambiguous"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-2",
+          "expected": "ambiguous",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-3",
+          "expected": "ambiguous",
+          "prediction": "ambiguous"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-4",
+          "expected": "ambiguous",
+          "prediction": "finance"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-5",
+          "expected": "ambiguous",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-6",
+          "expected": "ambiguous",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-7",
+          "expected": "ambiguous",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-8",
+          "expected": "ambiguous",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ood-1",
+          "expected": "ood",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ood-2",
+          "expected": "ood",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ood-3",
+          "expected": "ood",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ood-4",
+          "expected": "ood",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ood-5",
+          "expected": "ood",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ood-6",
+          "expected": "ood",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ood-7",
+          "expected": "ood",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ood-8",
+          "expected": "ood",
+          "prediction": "ood"
+        }
+      ]
+    },
+    "tfidf-logreg-v1": {
+      "metrics": {
+        "count": 64,
+        "single_domain_accuracy": 0.5208333333333334,
+        "macro_f1": 0.5295358236534707,
+        "per_class": {
+          "coding": {
+            "precision": 0.3333333333333333,
+            "recall": 0.125,
+            "f1": 0.18181818181818182,
+            "support": 8
+          },
+          "finance": {
+            "precision": 0.6666666666666666,
+            "recall": 0.75,
+            "f1": 0.7058823529411765,
+            "support": 8
+          },
+          "data_analysis": {
+            "precision": 0.5555555555555556,
+            "recall": 0.625,
+            "f1": 0.5882352941176471,
+            "support": 8
+          },
+          "research": {
+            "precision": 0.8,
+            "recall": 0.5,
+            "f1": 0.6153846153846154,
+            "support": 8
+          },
+          "mathematics": {
+            "precision": 0.8,
+            "recall": 0.5,
+            "f1": 0.6153846153846154,
+            "support": 8
+          },
+          "general_assistance": {
+            "precision": 0.5,
+            "recall": 0.625,
+            "f1": 0.5555555555555556,
+            "support": 8
+          },
+          "ambiguous": {
+            "precision": 0.3,
+            "recall": 0.75,
+            "f1": 0.42857142857142855,
+            "support": 8
+          },
+          "ood": {
+            "precision": 1.0,
+            "recall": 0.375,
+            "f1": 0.5454545454545454,
+            "support": 8
+          }
+        },
+        "confusion_matrix": {
+          "coding": {
+            "coding": 1,
+            "finance": 0,
+            "data_analysis": 0,
+            "research": 0,
+            "mathematics": 0,
+            "general_assistance": 1,
+            "ambiguous": 6,
+            "ood": 0
+          },
+          "finance": {
+            "coding": 0,
+            "finance": 6,
+            "data_analysis": 1,
+            "research": 0,
+            "mathematics": 0,
+            "general_assistance": 0,
+            "ambiguous": 1,
+            "ood": 0
+          },
+          "data_analysis": {
+            "coding": 0,
+            "finance": 0,
+            "data_analysis": 5,
+            "research": 0,
+            "mathematics": 1,
+            "general_assistance": 1,
+            "ambiguous": 1,
+            "ood": 0
+          },
+          "research": {
+            "coding": 0,
+            "finance": 2,
+            "data_analysis": 0,
+            "research": 4,
+            "mathematics": 0,
+            "general_assistance": 1,
+            "ambiguous": 1,
+            "ood": 0
+          },
+          "mathematics": {
+            "coding": 0,
+            "finance": 0,
+            "data_analysis": 1,
+            "research": 0,
+            "mathematics": 4,
+            "general_assistance": 1,
+            "ambiguous": 2,
+            "ood": 0
+          },
+          "general_assistance": {
+            "coding": 2,
+            "finance": 1,
+            "data_analysis": 0,
+            "research": 0,
+            "mathematics": 0,
+            "general_assistance": 5,
+            "ambiguous": 0,
+            "ood": 0
+          },
+          "ambiguous": {
+            "coding": 0,
+            "finance": 0,
+            "data_analysis": 0,
+            "research": 1,
+            "mathematics": 0,
+            "general_assistance": 1,
+            "ambiguous": 6,
+            "ood": 0
+          },
+          "ood": {
+            "coding": 0,
+            "finance": 0,
+            "data_analysis": 2,
+            "research": 0,
+            "mathematics": 0,
+            "general_assistance": 0,
+            "ambiguous": 3,
+            "ood": 3
+          }
+        },
+        "ambiguity_detection": {
+          "precision": 0.3,
+          "recall": 0.75,
+          "f1": 0.42857142857142855,
+          "support": 8
+        },
+        "out_of_domain_detection": {
+          "precision": 1.0,
+          "recall": 0.375,
+          "f1": 0.5454545454545454,
+          "support": 8
+        },
+        "abstention_rate": 0.359375,
+        "non_abstained_accuracy": 0.6097560975609756
+      },
+      "classifier_latency": {
+        "mean_ms": 0.036484895833333336,
+        "median_ms": 0.0354,
+        "p95_ms": 0.0499
+      },
+      "predictions": [
+        {
+          "id": "cx3-holdout-coding-1",
+          "expected": "coding",
+          "prediction": "general_assistance"
+        },
+        {
+          "id": "cx3-holdout-coding-2",
+          "expected": "coding",
+          "prediction": "coding"
+        },
+        {
+          "id": "cx3-holdout-coding-3",
+          "expected": "coding",
+          "prediction": "ambiguous"
+        },
+        {
+          "id": "cx3-holdout-coding-4",
+          "expected": "coding",
+          "prediction": "ambiguous"
+        },
+        {
+          "id": "cx3-holdout-coding-5",
+          "expected": "coding",
+          "prediction": "ambiguous"
+        },
+        {
+          "id": "cx3-holdout-coding-6",
+          "expected": "coding",
+          "prediction": "ambiguous"
+        },
+        {
+          "id": "cx3-holdout-coding-7",
+          "expected": "coding",
+          "prediction": "ambiguous"
+        },
+        {
+          "id": "cx3-holdout-coding-8",
+          "expected": "coding",
+          "prediction": "ambiguous"
+        },
+        {
+          "id": "cx3-holdout-finance-1",
+          "expected": "finance",
+          "prediction": "finance"
+        },
+        {
+          "id": "cx3-holdout-finance-2",
+          "expected": "finance",
+          "prediction": "finance"
+        },
+        {
+          "id": "cx3-holdout-finance-3",
+          "expected": "finance",
+          "prediction": "finance"
+        },
+        {
+          "id": "cx3-holdout-finance-4",
+          "expected": "finance",
+          "prediction": "finance"
+        },
+        {
+          "id": "cx3-holdout-finance-5",
+          "expected": "finance",
+          "prediction": "ambiguous"
+        },
+        {
+          "id": "cx3-holdout-finance-6",
+          "expected": "finance",
+          "prediction": "data_analysis"
+        },
+        {
+          "id": "cx3-holdout-finance-7",
+          "expected": "finance",
+          "prediction": "finance"
+        },
+        {
+          "id": "cx3-holdout-finance-8",
+          "expected": "finance",
+          "prediction": "finance"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-1",
+          "expected": "data_analysis",
+          "prediction": "ambiguous"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-2",
+          "expected": "data_analysis",
+          "prediction": "data_analysis"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-3",
+          "expected": "data_analysis",
+          "prediction": "data_analysis"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-4",
+          "expected": "data_analysis",
+          "prediction": "data_analysis"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-5",
+          "expected": "data_analysis",
+          "prediction": "mathematics"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-6",
+          "expected": "data_analysis",
+          "prediction": "data_analysis"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-7",
+          "expected": "data_analysis",
+          "prediction": "general_assistance"
+        },
+        {
+          "id": "cx3-holdout-data_analysis-8",
+          "expected": "data_analysis",
+          "prediction": "data_analysis"
+        },
+        {
+          "id": "cx3-holdout-research-1",
+          "expected": "research",
+          "prediction": "research"
+        },
+        {
+          "id": "cx3-holdout-research-2",
+          "expected": "research",
+          "prediction": "finance"
+        },
+        {
+          "id": "cx3-holdout-research-3",
+          "expected": "research",
+          "prediction": "general_assistance"
+        },
+        {
+          "id": "cx3-holdout-research-4",
+          "expected": "research",
+          "prediction": "research"
+        },
+        {
+          "id": "cx3-holdout-research-5",
+          "expected": "research",
+          "prediction": "research"
+        },
+        {
+          "id": "cx3-holdout-research-6",
+          "expected": "research",
+          "prediction": "ambiguous"
+        },
+        {
+          "id": "cx3-holdout-research-7",
+          "expected": "research",
+          "prediction": "finance"
+        },
+        {
+          "id": "cx3-holdout-research-8",
+          "expected": "research",
+          "prediction": "research"
+        },
+        {
+          "id": "cx3-holdout-mathematics-1",
+          "expected": "mathematics",
+          "prediction": "mathematics"
+        },
+        {
+          "id": "cx3-holdout-mathematics-2",
+          "expected": "mathematics",
+          "prediction": "mathematics"
+        },
+        {
+          "id": "cx3-holdout-mathematics-3",
+          "expected": "mathematics",
+          "prediction": "ambiguous"
+        },
+        {
+          "id": "cx3-holdout-mathematics-4",
+          "expected": "mathematics",
+          "prediction": "mathematics"
+        },
+        {
+          "id": "cx3-holdout-mathematics-5",
+          "expected": "mathematics",
+          "prediction": "mathematics"
+        },
+        {
+          "id": "cx3-holdout-mathematics-6",
+          "expected": "mathematics",
+          "prediction": "ambiguous"
+        },
+        {
+          "id": "cx3-holdout-mathematics-7",
+          "expected": "mathematics",
+          "prediction": "data_analysis"
+        },
+        {
+          "id": "cx3-holdout-mathematics-8",
+          "expected": "mathematics",
+          "prediction": "general_assistance"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-1",
+          "expected": "general_assistance",
+          "prediction": "coding"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-2",
+          "expected": "general_assistance",
+          "prediction": "general_assistance"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-3",
+          "expected": "general_assistance",
+          "prediction": "general_assistance"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-4",
+          "expected": "general_assistance",
+          "prediction": "general_assistance"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-5",
+          "expected": "general_assistance",
+          "prediction": "finance"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-6",
+          "expected": "general_assistance",
+          "prediction": "general_assistance"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-7",
+          "expected": "general_assistance",
+          "prediction": "coding"
+        },
+        {
+          "id": "cx3-holdout-general_assistance-8",
+          "expected": "general_assistance",
+          "prediction": "general_assistance"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-1",
+          "expected": "ambiguous",
+          "prediction": "ambiguous"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-2",
+          "expected": "ambiguous",
+          "prediction": "ambiguous"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-3",
+          "expected": "ambiguous",
+          "prediction": "research"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-4",
+          "expected": "ambiguous",
+          "prediction": "ambiguous"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-5",
+          "expected": "ambiguous",
+          "prediction": "ambiguous"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-6",
+          "expected": "ambiguous",
+          "prediction": "general_assistance"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-7",
+          "expected": "ambiguous",
+          "prediction": "ambiguous"
+        },
+        {
+          "id": "cx3-holdout-ambiguous-8",
+          "expected": "ambiguous",
+          "prediction": "ambiguous"
+        },
+        {
+          "id": "cx3-holdout-ood-1",
+          "expected": "ood",
+          "prediction": "ambiguous"
+        },
+        {
+          "id": "cx3-holdout-ood-2",
+          "expected": "ood",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ood-3",
+          "expected": "ood",
+          "prediction": "ambiguous"
+        },
+        {
+          "id": "cx3-holdout-ood-4",
+          "expected": "ood",
+          "prediction": "ambiguous"
+        },
+        {
+          "id": "cx3-holdout-ood-5",
+          "expected": "ood",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ood-6",
+          "expected": "ood",
+          "prediction": "data_analysis"
+        },
+        {
+          "id": "cx3-holdout-ood-7",
+          "expected": "ood",
+          "prediction": "ood"
+        },
+        {
+          "id": "cx3-holdout-ood-8",
+          "expected": "ood",
+          "prediction": "data_analysis"
+        }
+      ]
+    }
+  }
+}

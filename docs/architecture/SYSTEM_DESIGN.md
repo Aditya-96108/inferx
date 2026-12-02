@@ -6,6 +6,8 @@
 
 The single Python service validates inputs, classifies by rules, selects typed agent and capability entries, and returns a route recommendation or abstention. A generated UUID correlates structured errors and decision metadata. Context is accepted as bounded input and stays request-local. The rules inspect the current message and flag a limited set of unresolved references. Offline tools live under `experiments/`. Provider execution and the OpenAI-compatible chat endpoint are deferred until a real provider adapter exists. The development service binds to loopback in the documented command.
 
+CX-003 keeps the original rules as the API default and exposes an expanded heuristic and an offline-trained linear classifier by startup configuration. The linear model uses a bounded, schema-validated JSON artifact and pure Python inference. Invalid classifier configuration fails startup. See the [classifier model card](CLASSIFIER_MODEL_CARD.md).
+
 ## Design goals
 
 - OpenAI-compatible ingress and direct route override.

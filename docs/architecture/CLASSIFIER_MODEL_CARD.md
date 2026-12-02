@@ -1,0 +1,10 @@
+# CX-003 classifier model card
+
+`tfidf-logreg-v1` is an eight-outcome multinomial Logistic Regression model fit on CPU with scikit-learn. The default API continues to run `rules-v1`; `heuristic-v2` and `tfidf-logreg-v1` are opt-in.
+
+- **Training data.** Only the 96 development examples in `data/classification-v2/train.jsonl`. No context, label text, ID or group is used as a feature. The artifact records the training SHA-256 and scikit-learn version.
+- **Preprocessing.** NFKC, Unicode case folding, whitespace normalization, Unicode word unigrams and bigrams, smoothed IDF, raw term counts and L2 normalization. Vectorizer vocabulary and IDF are fitted on training data alone.
+- **Configuration.** Logistic Regression with default L-BFGS, C=4.0, max iterations 1000, seed 73 and single-thread BLAS settings for the recorded Windows run. No holdout-driven search or threshold selection. See the [scikit-learn TF-IDF reference](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html).
+- **Serving.** The JSON artifact stores vocabulary, IDF and linear weights. It is bounded and validated at startup, and it avoids pickle deserialization. Training checks exported serving logits against scikit-learn on nonempty training vectors. Scores are uncalibrated. If every feature is unseen, the model abstains as OOD. A known-class prediction is a routing signal only.
+- **Scope.** Text-only development evaluations. Context fields are accepted by the API and are unused by the models. Learned outcomes affect domain and ambiguity; intent, complexity and potential tools still use lightweight rules. The model is unsuitable for production routing decisions based on this evaluation alone.
+- **Artifact.** Reproduce with the README commands. The generated model stays under ignored `artifacts/`. The benchmark records its hash and byte size. Floating point details may vary across platforms and numerical libraries. The checkout's lockfile identifies the dependency versions.

@@ -13,3 +13,7 @@ The exact prompt remains preserved in the user-provided attachment in the local 
 ## CX-002
 
 The [participant's brief](prompts/CX-002.txt) preserves the supplied content with the private local path redacted. The workflow used nested repository navigation, the root instructions, multi-file implementation, local CLI dependency resolution, tests, a localhost API smoke check and an offline benchmark. See [the session record](sessions/CX-002.md) for actual commands and outcomes.
+
+## CX-003
+
+The participant instructed Codex to preserve the original rules and benchmark, train and compare a CPU model and a separately versioned heuristic on a new common holdout, guard against data leakage, document reproducibility, extend the API, run checks and record model metadata. The brief authorized lightweight dependencies and local work and reserved commits, pushes, heavy frameworks, large datasets and paid services for separate approval. See [CX-003](sessions/CX-003.md) for the workflow.
