@@ -1,0 +1,78 @@
+{"id":"dev-1","group":"dev-1","label":"coding","message":"Explain Python decorators."}
+{"id":"dev-2","group":"dev-2","label":"coding","message":"Fix my Git merge."}
+{"id":"dev-3","group":"dev-3","label":"coding","message":"Write a JavaScript event handler."}
+{"id":"dev-4","group":"dev-4","label":"coding","message":"Why does my SQL join duplicate rows?"}
+{"id":"dev-5","group":"dev-5","label":"coding","message":"Create a Rust iterator."}
+{"id":"dev-6","group":"dev-6","label":"coding","message":"Explain a Pithon list comprehension."}
+{"id":"dev-7","group":"dev-7","label":"coding","message":"Debug this stack trace."}
+{"id":"dev-8","group":"dev-8","label":"coding","message":"Implement a TypeScript type guard."}
+{"id":"dev-9","group":"dev-9","label":"coding","message":"Show me how a loop works."}
+{"id":"dev-10","group":"dev-10","label":"finance","message":"Calculate the compound interest on 100000."}
+{"id":"dev-11","group":"dev-11","label":"finance","message":"Explain how a mortgage works."}
+{"id":"dev-12","group":"dev-12","label":"finance","message":"Review an investment plan."}
+{"id":"dev-13","group":"dev-13","label":"finance","message":"Compute the tax estimate."}
+{"id":"dev-14","group":"dev-14","label":"finance","message":"Describe how a loan amortizes."}
+{"id":"dev-15","group":"dev-15","label":"finance","message":"Explain a dividend."}
+{"id":"dev-16","group":"dev-16","label":"finance","message":"Compare Acme and Dynamo on their dividend policies."}
+{"id":"dev-17","group":"dev-17","label":"finance","message":"Define a fiscal quarter."}
+{"id":"dev-18","group":"dev-18","label":"finance","message":"Analyze the equity position."}
+{"id":"dev-19","group":"dev-19","label":"data_analysis","message":"Analyse this CSV and identify revenue trends."}
+{"id":"dev-20","group":"dev-20","label":"data_analysis","message":"Fix the missing values in this table."}
+{"id":"dev-21","group":"dev-21","label":"data_analysis","message":"Create a histogram."}
+{"id":"dev-22","group":"dev-22","label":"data_analysis","message":"Review the dataset for duplicates."}
+{"id":"dev-23","group":"dev-23","label":"data_analysis","message":"Explain this pivot table."}
+{"id":"dev-24","group":"dev-24","label":"data_analysis","message":"Analyze these spreadsheet rows."}
+{"id":"dev-25","group":"dev-25","label":"data_analysis","message":"Identify an outlier."}
+{"id":"dev-26","group":"dev-26","label":"data_analysis","message":"Summarize an Excel workbook."}
+{"id":"dev-27","group":"dev-27","label":"data_analysis","message":"Describe the dataframe columns."}
+{"id":"dev-28","group":"dev-28","label":"research","message":"Find peer reviewed work on urban shade."}
+{"id":"dev-29","group":"dev-29","label":"research","message":"Summarize these papers."}
+{"id":"dev-30","group":"dev-30","label":"research","message":"Compare the studies of wind turbines."}
+{"id":"dev-31","group":"dev-31","label":"research","message":"Review research about reef recovery."}
+{"id":"dev-32","group":"dev-32","label":"research","message":"Find sources about medieval farming."}
+{"id":"dev-33","group":"dev-33","label":"research","message":"Gather citations for early navigation."}
+{"id":"dev-34","group":"dev-34","label":"research","message":"Find evidence about classroom ventilation."}
+{"id":"dev-35","group":"dev-35","label":"research","message":"Analyze the literature on public parks."}
+{"id":"dev-36","group":"dev-36","label":"research","message":"Explain the gap in published studies on early reading."}
+{"id":"dev-37","group":"dev-37","label":"mathematics","message":"Solve the equation for x."}
+{"id":"dev-38","group":"dev-38","label":"mathematics","message":"Calculate the integral."}
+{"id":"dev-39","group":"dev-39","label":"mathematics","message":"Explain the geometry theorem."}
+{"id":"dev-40","group":"dev-40","label":"mathematics","message":"Compute the derivative."}
+{"id":"dev-41","group":"dev-41","label":"mathematics","message":"Simplify this fraction."}
+{"id":"dev-42","group":"dev-42","label":"mathematics","message":"Find the area of a triangle."}
+{"id":"dev-43","group":"dev-43","label":"mathematics","message":"Solve this algebra problem."}
+{"id":"dev-44","group":"dev-44","label":"mathematics","message":"Find the inverse of the matrix."}
+{"id":"dev-45","group":"dev-45","label":"mathematics","message":"Explain basic probability."}
+{"id":"dev-46","group":"dev-46","label":"general_assistance","message":"Draft a polite apology."}
+{"id":"dev-47","group":"dev-47","label":"general_assistance","message":"Write a birthday invite."}
+{"id":"dev-48","group":"dev-48","label":"general_assistance","message":"Make a packing list."}
+{"id":"dev-49","group":"dev-49","label":"general_assistance","message":"Explain this recipe."}
+{"id":"dev-50","group":"dev-50","label":"general_assistance","message":"Create a meeting agenda."}
+{"id":"dev-51","group":"dev-51","label":"general_assistance","message":"Write a thank you message."}
+{"id":"dev-52","group":"dev-52","label":"general_assistance","message":"Compose an email to my landlord."}
+{"id":"dev-53","group":"dev-53","label":"general_assistance","message":"Create an itinerary for Jaipur."}
+{"id":"dev-54","group":"dev-54","label":"general_assistance","message":"Create a grocery checklist."}
+{"id":"dev-55","group":"dev-55","label":"ambiguous","message":"Can you fix it?"}
+{"id":"dev-56","group":"dev-56","label":"ambiguous","message":"Now do the same for the other one.","recent_context":["We discussed quarterly cash flows.","We also discussed camera settings."]}
+{"id":"dev-57","group":"dev-57","label":"ambiguous","message":"Write Python code to analyse a company's financial statements."}
+{"id":"dev-58","group":"dev-58","label":"ambiguous","message":"Compare these two companies."}
+{"id":"dev-59","group":"dev-59","label":"ambiguous","message":"Try again."}
+{"id":"dev-60","group":"dev-60","label":"ambiguous","message":"What about that?"}
+{"id":"dev-61","group":"dev-61","label":"ambiguous","message":"make it nicer pls"}
+{"id":"dev-62","group":"dev-62","label":"ambiguous","message":"Contrast a CSV export with a stock portfolio."}
+{"id":"dev-63","group":"dev-63","label":"ambiguous","message":"Get sources on an integral."}
+{"id":"dev-64","group":"dev-64","label":"ambiguous","message":"Write an email about Python."}
+{"id":"dev-65","group":"dev-65","label":"ambiguous","message":"Fix this","recent_context":["I mentioned two unrelated issues."]}
+{"id":"dev-66","group":"dev-66","label":"ambiguous","message":"Draft a recipe around this equation."}
+{"id":"dev-67","group":"dev-67","label":"ood","message":"🪁🪁"}
+{"id":"dev-68","group":"dev-68","label":"ood","message":"qztr 0000"}
+{"id":"dev-69","group":"dev-69","label":"ood","message":"[sound of door opening]"}
+{"id":"dev-70","group":"dev-70","label":"ood","message":"/device actuator move 2"}
+{"id":"dev-71","group":"dev-71","label":"ood","message":"::frames=23::"}
+{"id":"dev-72","group":"dev-72","label":"ood","message":"蓝色"}
+{"id":"dev-73","group":"dev-73","label":"ood","message":"..."}
+{"id":"dev-74","group":"dev-74","label":"ood","message":"n/a"}
+{"id":"dev-75","group":"dev-75","label":"ood","message":"{blob:z9}"}
+{"id":"dev-76","group":"dev-76","label":"ood","message":"a41-de7"}
+{"id":"dev-77","group":"dev-77","label":"ood","message":"<end of transmission>"}
+{"id":"dev-78","group":"dev-78","label":"ood","message":"ping zzzz"}

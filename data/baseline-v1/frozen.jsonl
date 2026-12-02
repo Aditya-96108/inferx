@@ -1,0 +1,78 @@
+{"id":"frozen-1","group":"frozen-1","label":"coding","message":"Build a C++ move constructor."}
+{"id":"frozen-2","group":"frozen-2","label":"coding","message":"Write a shell pipeline to list large files."}
+{"id":"frozen-3","group":"frozen-3","label":"coding","message":"My Go goroutine leaks after cancellation."}
+{"id":"frozen-4","group":"frozen-4","label":"coding","message":"Why does this regex return no matches?"}
+{"id":"frozen-5","group":"frozen-5","label":"coding","message":"Give me a Java class with an immutable field."}
+{"id":"frozen-6","group":"frozen-6","label":"coding","message":"Set up a Django migration."}
+{"id":"frozen-7","group":"frozen-7","label":"coding","message":"This parser skips every second line."}
+{"id":"frozen-8","group":"frozen-8","label":"coding","message":"Show a Kotlin coroutine that can be cancelled."}
+{"id":"frozen-9","group":"frozen-9","label":"coding","message":"Refactor this Python module into smaller components without changing any existing behavior."}
+{"id":"frozen-10","group":"frozen-10","label":"finance","message":"What does EBITDA leave out?"}
+{"id":"frozen-11","group":"frozen-11","label":"finance","message":"How do Treasury yields respond to inflation?"}
+{"id":"frozen-12","group":"frozen-12","label":"finance","message":"Explain the net present value of a project."}
+{"id":"frozen-13","group":"frozen-13","label":"finance","message":"Should I refinance before my fixed period ends?"}
+{"id":"frozen-14","group":"frozen-14","label":"finance","message":"What does a bond duration of six mean?"}
+{"id":"frozen-15","group":"frozen-15","label":"finance","message":"Explain how an index fund tracks its benchmark."}
+{"id":"frozen-16","group":"frozen-16","label":"finance","message":"Find the break even point for a capital lease."}
+{"id":"frozen-17","group":"frozen-17","label":"finance","message":"Compare green bonds with ordinary municipal bonds."}
+{"id":"frozen-18","group":"frozen-18","label":"finance","message":"Review my portfolio allocation across several years of expected expenses."}
+{"id":"frozen-19","group":"frozen-19","label":"data_analysis","message":"Group rows by region and show the median of each group."}
+{"id":"frozen-20","group":"frozen-20","label":"data_analysis","message":"Find the highest daily traffic over this table."}
+{"id":"frozen-21","group":"frozen-21","label":"data_analysis","message":"Turn these TSV rows into a frequency chart."}
+{"id":"frozen-22","group":"frozen-22","label":"data_analysis","message":"Look for a jump in weekly sales after the rollout."}
+{"id":"frozen-23","group":"frozen-23","label":"data_analysis","message":"Infer the distributions of the fields in this extract."}
+{"id":"frozen-24","group":"frozen-24","label":"data_analysis","message":"Remove duplicate rows keyed on customer and day."}
+{"id":"frozen-25","group":"frozen-25","label":"data_analysis","message":"Compute a rolling average over these observations."}
+{"id":"frozen-26","group":"frozen-26","label":"data_analysis","message":"Compare tables with mismatched column headers."}
+{"id":"frozen-27","group":"frozen-27","label":"data_analysis","message":"Analyze this export of delivery events by warehouse, week, shipment size and carrier before you explain how stable the findings are over time."}
+{"id":"frozen-28","group":"frozen-28","label":"research","message":"Give an annotated bibliography of marine conservation."}
+{"id":"frozen-29","group":"frozen-29","label":"research","message":"Outline a systematic review protocol for transport emissions."}
+{"id":"frozen-30","group":"frozen-30","label":"research","message":"Find the foundational publications on stormwater harvesting."}
+{"id":"frozen-31","group":"frozen-31","label":"research","message":"Synthesize findings from randomized trials on school start times."}
+{"id":"frozen-32","group":"frozen-32","label":"research","message":"Identify a reproducible search strategy for articles about forest diversity."}
+{"id":"frozen-33","group":"frozen-33","label":"research","message":"Which authors first proposed the two step model of settlement?"}
+{"id":"frozen-34","group":"frozen-34","label":"research","message":"Summarize consensus and disagreement in scholarship on wetlands."}
+{"id":"frozen-35","group":"frozen-35","label":"research","message":"Compare the methodology of two preregistered surveys of transit ridership."}
+{"id":"frozen-36","group":"frozen-36","label":"research","message":"Find independent citations that corroborate this claim about groundwater."}
+{"id":"frozen-37","group":"frozen-37","label":"mathematics","message":"Prove that there are infinitely many primes."}
+{"id":"frozen-38","group":"frozen-38","label":"mathematics","message":"What is seven times thirteen?"}
+{"id":"frozen-39","group":"frozen-39","label":"mathematics","message":"Find the next term in this sequence."}
+{"id":"frozen-40","group":"frozen-40","label":"mathematics","message":"Compute the greatest common divisor of 84 and 30."}
+{"id":"frozen-41","group":"frozen-41","label":"mathematics","message":"Derive the quadratic formula."}
+{"id":"frozen-42","group":"frozen-42","label":"mathematics","message":"Find the roots of x squared minus nine."}
+{"id":"frozen-43","group":"frozen-43","label":"mathematics","message":"Show why the square root of two is irrational."}
+{"id":"frozen-44","group":"frozen-44","label":"mathematics","message":"Count the distinct permutations of five objects."}
+{"id":"frozen-45","group":"frozen-45","label":"mathematics","message":"Solve this equation and report all real roots."}
+{"id":"frozen-46","group":"frozen-46","label":"general_assistance","message":"Help me prepare for an awkward conversation with a neighbor."}
+{"id":"frozen-47","group":"frozen-47","label":"general_assistance","message":"How do I fold a fitted sheet?"}
+{"id":"frozen-48","group":"frozen-48","label":"general_assistance","message":"Suggest a weekday dinner I can prepare in twenty minutes."}
+{"id":"frozen-49","group":"frozen-49","label":"general_assistance","message":"Plan a rainy day activity for my nieces."}
+{"id":"frozen-50","group":"frozen-50","label":"general_assistance","message":"What should I bring on my first overnight hike?"}
+{"id":"frozen-51","group":"frozen-51","label":"general_assistance","message":"Draft a cordial note about a missed delivery."}
+{"id":"frozen-52","group":"frozen-52","label":"general_assistance","message":"How can I remember to water my plants?"}
+{"id":"frozen-53","group":"frozen-53","label":"general_assistance","message":"Make a plan for a volunteer afternoon at the park."}
+{"id":"frozen-54","group":"frozen-54","label":"general_assistance","message":"Write a warm invitation to a housewarming."}
+{"id":"frozen-55","group":"frozen-55","label":"ambiguous","message":"Use the earlier one.","recent_context":["We compared transport options.","We switched to planning accommodation."]}
+{"id":"frozen-56","group":"frozen-56","label":"ambiguous","message":"yep do it for monday"}
+{"id":"frozen-57","group":"frozen-57","label":"ambiguous","message":"From the previous one pull the relevant entries.","recent_context":["The first file contains receipts.","The second file contains travel notes."]}
+{"id":"frozen-58","group":"frozen-58","label":"ambiguous","message":"Is the smaller one right?","recent_context":["There were two unrelated estimates."]}
+{"id":"frozen-59","group":"frozen-59","label":"ambiguous","message":"Draft a recipe for a Git tutorial."}
+{"id":"frozen-60","group":"frozen-60","label":"ambiguous","message":"Find recent citations about a tax policy."}
+{"id":"frozen-61","group":"frozen-61","label":"ambiguous","message":"My integral output is in a spreadsheet. What should I do?"}
+{"id":"frozen-62","group":"frozen-62","label":"ambiguous","message":"Need a Rust program about portfolio returns."}
+{"id":"frozen-63","group":"frozen-63","label":"ambiguous","message":"Can you apply those changes to it?"}
+{"id":"frozen-64","group":"frozen-64","label":"ambiguous","message":"Compare these options after importing the pivot table into SQL."}
+{"id":"frozen-65","group":"frozen-65","label":"ambiguous","message":"Start over and choose the one above."}
+{"id":"frozen-66","group":"frozen-66","label":"ambiguous","message":"What about it?","recent_context":["We started with training plans.","Then we discussed transit routes."]}
+{"id":"frozen-67","group":"frozen-67","label":"ood","message":"Signal received. Over."}
+{"id":"frozen-68","group":"frozen-68","label":"ood","message":"*** ### ***"}
+{"id":"frozen-69","group":"frozen-69","label":"ood","message":"Upload completed 03:17"}
+{"id":"frozen-70","group":"frozen-70","label":"ood","message":"set lamp relay to off"}
+{"id":"frozen-71","group":"frozen-71","label":"ood","message":"[bird chirping]"}
+{"id":"frozen-72","group":"frozen-72","label":"ood","message":"🧊"}
+{"id":"frozen-73","group":"frozen-73","label":"ood","message":"metadata field: python, message: blue light blinking"}
+{"id":"frozen-74","group":"frozen-74","label":"ood","message":"a9b2-ff00"}
+{"id":"frozen-75","group":"frozen-75","label":"ood","message":"доступ"}
+{"id":"frozen-76","group":"frozen-76","label":"ood","message":"♥ ♥ ♥"}
+{"id":"frozen-77","group":"frozen-77","label":"ood","message":"[motion detected]"}
+{"id":"frozen-78","group":"frozen-78","label":"ood","message":"Trailer begins after buffer."}

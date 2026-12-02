@@ -29,3 +29,4 @@ files = ["src", "experiments", "tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]

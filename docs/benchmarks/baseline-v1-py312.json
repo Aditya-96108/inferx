@@ -1,0 +1,569 @@
+{
+  "dataset_version": "baseline-v1",
+  "dataset_sha256": "fd47d50d447a65ea95aa5ca938824021c080fe7c515ba1551212648ef43ad516",
+  "classifier_id": "rules-v1",
+  "python": "3.12.12",
+  "evaluated_at_utc": "2026-12-02T18:53:40.248337+00:00",
+  "hardware": {
+    "os": "Windows",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpu_count": 16
+  },
+  "configuration": {
+    "split": "frozen",
+    "repeats": 20,
+    "warmups_per_example": 1,
+    "concurrency": 1,
+    "seed": null,
+    "p95": "nearest_rank"
+  },
+  "metrics": {
+    "count": 78,
+    "single_domain_accuracy": 0.09259259259259259,
+    "macro_f1": 0.2665367965367965,
+    "per_class": {
+      "coding": {
+        "precision": 0.5,
+        "recall": 0.1111111111111111,
+        "f1": 0.18181818181818182,
+        "support": 9
+      },
+      "finance": {
+        "precision": 1.0,
+        "recall": 0.1111111111111111,
+        "f1": 0.2,
+        "support": 9
+      },
+      "data_analysis": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 9
+      },
+      "research": {
+        "precision": 1.0,
+        "recall": 0.1111111111111111,
+        "f1": 0.2,
+        "support": 9
+      },
+      "mathematics": {
+        "precision": 1.0,
+        "recall": 0.1111111111111111,
+        "f1": 0.2,
+        "support": 9
+      },
+      "general_assistance": {
+        "precision": 1.0,
+        "recall": 0.1111111111111111,
+        "f1": 0.2,
+        "support": 9
+      },
+      "ambiguous": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "support": 12
+      },
+      "ood": {
+        "precision": 0.1746031746031746,
+        "recall": 0.9166666666666666,
+        "f1": 0.29333333333333333,
+        "support": 12
+      }
+    },
+    "confusion_matrix": {
+      "coding": {
+        "coding": 1,
+        "finance": 0,
+        "data_analysis": 0,
+        "research": 0,
+        "mathematics": 0,
+        "general_assistance": 0,
+        "ambiguous": 0,
+        "ood": 8
+      },
+      "finance": {
+        "coding": 0,
+        "finance": 1,
+        "data_analysis": 0,
+        "research": 0,
+        "mathematics": 0,
+        "general_assistance": 0,
+        "ambiguous": 0,
+        "ood": 8
+      },
+      "data_analysis": {
+        "coding": 0,
+        "finance": 0,
+        "data_analysis": 0,
+        "research": 0,
+        "mathematics": 0,
+        "general_assistance": 0,
+        "ambiguous": 0,
+        "ood": 9
+      },
+      "research": {
+        "coding": 0,
+        "finance": 0,
+        "data_analysis": 0,
+        "research": 1,
+        "mathematics": 0,
+        "general_assistance": 0,
+        "ambiguous": 0,
+        "ood": 8
+      },
+      "mathematics": {
+        "coding": 0,
+        "finance": 0,
+        "data_analysis": 0,
+        "research": 0,
+        "mathematics": 1,
+        "general_assistance": 0,
+        "ambiguous": 0,
+        "ood": 8
+      },
+      "general_assistance": {
+        "coding": 0,
+        "finance": 0,
+        "data_analysis": 0,
+        "research": 0,
+        "mathematics": 0,
+        "general_assistance": 1,
+        "ambiguous": 0,
+        "ood": 8
+      },
+      "ambiguous": {
+        "coding": 0,
+        "finance": 0,
+        "data_analysis": 0,
+        "research": 0,
+        "mathematics": 0,
+        "general_assistance": 0,
+        "ambiguous": 9,
+        "ood": 3
+      },
+      "ood": {
+        "coding": 1,
+        "finance": 0,
+        "data_analysis": 0,
+        "research": 0,
+        "mathematics": 0,
+        "general_assistance": 0,
+        "ambiguous": 0,
+        "ood": 11
+      }
+    },
+    "ambiguity_detection": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "support": 12
+    },
+    "out_of_domain_detection": {
+      "precision": 0.1746031746031746,
+      "recall": 0.9166666666666666,
+      "f1": 0.29333333333333333,
+      "support": 12
+    },
+    "abstention_rate": 0.9230769230769231,
+    "non_abstained_accuracy": 0.8333333333333334
+  },
+  "classification_latency": {
+    "mean_ms": 0.019339294871794872,
+    "median_ms": 0.0193,
+    "p95_ms": 0.0276
+  },
+  "predictions": [
+    {
+      "id": "frozen-1",
+      "expected": "coding",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-2",
+      "expected": "coding",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-3",
+      "expected": "coding",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-4",
+      "expected": "coding",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-5",
+      "expected": "coding",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-6",
+      "expected": "coding",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-7",
+      "expected": "coding",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-8",
+      "expected": "coding",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-9",
+      "expected": "coding",
+      "prediction": "coding"
+    },
+    {
+      "id": "frozen-10",
+      "expected": "finance",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-11",
+      "expected": "finance",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-12",
+      "expected": "finance",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-13",
+      "expected": "finance",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-14",
+      "expected": "finance",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-15",
+      "expected": "finance",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-16",
+      "expected": "finance",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-17",
+      "expected": "finance",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-18",
+      "expected": "finance",
+      "prediction": "finance"
+    },
+    {
+      "id": "frozen-19",
+      "expected": "data_analysis",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-20",
+      "expected": "data_analysis",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-21",
+      "expected": "data_analysis",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-22",
+      "expected": "data_analysis",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-23",
+      "expected": "data_analysis",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-24",
+      "expected": "data_analysis",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-25",
+      "expected": "data_analysis",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-26",
+      "expected": "data_analysis",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-27",
+      "expected": "data_analysis",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-28",
+      "expected": "research",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-29",
+      "expected": "research",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-30",
+      "expected": "research",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-31",
+      "expected": "research",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-32",
+      "expected": "research",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-33",
+      "expected": "research",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-34",
+      "expected": "research",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-35",
+      "expected": "research",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-36",
+      "expected": "research",
+      "prediction": "research"
+    },
+    {
+      "id": "frozen-37",
+      "expected": "mathematics",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-38",
+      "expected": "mathematics",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-39",
+      "expected": "mathematics",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-40",
+      "expected": "mathematics",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-41",
+      "expected": "mathematics",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-42",
+      "expected": "mathematics",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-43",
+      "expected": "mathematics",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-44",
+      "expected": "mathematics",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-45",
+      "expected": "mathematics",
+      "prediction": "mathematics"
+    },
+    {
+      "id": "frozen-46",
+      "expected": "general_assistance",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-47",
+      "expected": "general_assistance",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-48",
+      "expected": "general_assistance",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-49",
+      "expected": "general_assistance",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-50",
+      "expected": "general_assistance",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-51",
+      "expected": "general_assistance",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-52",
+      "expected": "general_assistance",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-53",
+      "expected": "general_assistance",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-54",
+      "expected": "general_assistance",
+      "prediction": "general_assistance"
+    },
+    {
+      "id": "frozen-55",
+      "expected": "ambiguous",
+      "prediction": "ambiguous"
+    },
+    {
+      "id": "frozen-56",
+      "expected": "ambiguous",
+      "prediction": "ambiguous"
+    },
+    {
+      "id": "frozen-57",
+      "expected": "ambiguous",
+      "prediction": "ambiguous"
+    },
+    {
+      "id": "frozen-58",
+      "expected": "ambiguous",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-59",
+      "expected": "ambiguous",
+      "prediction": "ambiguous"
+    },
+    {
+      "id": "frozen-60",
+      "expected": "ambiguous",
+      "prediction": "ambiguous"
+    },
+    {
+      "id": "frozen-61",
+      "expected": "ambiguous",
+      "prediction": "ambiguous"
+    },
+    {
+      "id": "frozen-62",
+      "expected": "ambiguous",
+      "prediction": "ambiguous"
+    },
+    {
+      "id": "frozen-63",
+      "expected": "ambiguous",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-64",
+      "expected": "ambiguous",
+      "prediction": "ambiguous"
+    },
+    {
+      "id": "frozen-65",
+      "expected": "ambiguous",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-66",
+      "expected": "ambiguous",
+      "prediction": "ambiguous"
+    },
+    {
+      "id": "frozen-67",
+      "expected": "ood",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-68",
+      "expected": "ood",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-69",
+      "expected": "ood",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-70",
+      "expected": "ood",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-71",
+      "expected": "ood",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-72",
+      "expected": "ood",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-73",
+      "expected": "ood",
+      "prediction": "coding"
+    },
+    {
+      "id": "frozen-74",
+      "expected": "ood",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-75",
+      "expected": "ood",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-76",
+      "expected": "ood",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-77",
+      "expected": "ood",
+      "prediction": "ood"
+    },
+    {
+      "id": "frozen-78",
+      "expected": "ood",
+      "prediction": "ood"
+    }
+  ]
+}

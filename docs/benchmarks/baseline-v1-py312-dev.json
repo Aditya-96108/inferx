@@ -1,0 +1,569 @@
+{
+  "dataset_version": "baseline-v1",
+  "dataset_sha256": "1a1fe0ecb73500fb8d66e840c46499243ed7ec9b39c0164dd7b1355511ca7c45",
+  "classifier_id": "rules-v1",
+  "python": "3.12.12",
+  "evaluated_at_utc": "2026-12-02T18:53:39.682051+00:00",
+  "hardware": {
+    "os": "Windows",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpu_count": 16
+  },
+  "configuration": {
+    "split": "dev",
+    "repeats": 20,
+    "warmups_per_example": 1,
+    "concurrency": 1,
+    "seed": null,
+    "p95": "nearest_rank"
+  },
+  "metrics": {
+    "count": 78,
+    "single_domain_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "per_class": {
+      "coding": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 9
+      },
+      "finance": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 9
+      },
+      "data_analysis": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 9
+      },
+      "research": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 9
+      },
+      "mathematics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 9
+      },
+      "general_assistance": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 9
+      },
+      "ambiguous": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 12
+      },
+      "ood": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 12
+      }
+    },
+    "confusion_matrix": {
+      "coding": {
+        "coding": 9,
+        "finance": 0,
+        "data_analysis": 0,
+        "research": 0,
+        "mathematics": 0,
+        "general_assistance": 0,
+        "ambiguous": 0,
+        "ood": 0
+      },
+      "finance": {
+        "coding": 0,
+        "finance": 9,
+        "data_analysis": 0,
+        "research": 0,
+        "mathematics": 0,
+        "general_assistance": 0,
+        "ambiguous": 0,
+        "ood": 0
+      },
+      "data_analysis": {
+        "coding": 0,
+        "finance": 0,
+        "data_analysis": 9,
+        "research": 0,
+        "mathematics": 0,
+        "general_assistance": 0,
+        "ambiguous": 0,
+        "ood": 0
+      },
+      "research": {
+        "coding": 0,
+        "finance": 0,
+        "data_analysis": 0,
+        "research": 9,
+        "mathematics": 0,
+        "general_assistance": 0,
+        "ambiguous": 0,
+        "ood": 0
+      },
+      "mathematics": {
+        "coding": 0,
+        "finance": 0,
+        "data_analysis": 0,
+        "research": 0,
+        "mathematics": 9,
+        "general_assistance": 0,
+        "ambiguous": 0,
+        "ood": 0
+      },
+      "general_assistance": {
+        "coding": 0,
+        "finance": 0,
+        "data_analysis": 0,
+        "research": 0,
+        "mathematics": 0,
+        "general_assistance": 9,
+        "ambiguous": 0,
+        "ood": 0
+      },
+      "ambiguous": {
+        "coding": 0,
+        "finance": 0,
+        "data_analysis": 0,
+        "research": 0,
+        "mathematics": 0,
+        "general_assistance": 0,
+        "ambiguous": 12,
+        "ood": 0
+      },
+      "ood": {
+        "coding": 0,
+        "finance": 0,
+        "data_analysis": 0,
+        "research": 0,
+        "mathematics": 0,
+        "general_assistance": 0,
+        "ambiguous": 0,
+        "ood": 12
+      }
+    },
+    "ambiguity_detection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 12
+    },
+    "out_of_domain_detection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 12
+    },
+    "abstention_rate": 0.3076923076923077,
+    "non_abstained_accuracy": 1.0
+  },
+  "classification_latency": {
+    "mean_ms": 0.011833076923076924,
+    "median_ms": 0.0116,
+    "p95_ms": 0.0172
+  },
+  "predictions": [
+    {
+      "id": "dev-1",
+      "expected": "coding",
+      "prediction": "coding"
+    },
+    {
+      "id": "dev-2",
+      "expected": "coding",
+      "prediction": "coding"
+    },
+    {
+      "id": "dev-3",
+      "expected": "coding",
+      "prediction": "coding"
+    },
+    {
+      "id": "dev-4",
+      "expected": "coding",
+      "prediction": "coding"
+    },
+    {
+      "id": "dev-5",
+      "expected": "coding",
+      "prediction": "coding"
+    },
+    {
+      "id": "dev-6",
+      "expected": "coding",
+      "prediction": "coding"
+    },
+    {
+      "id": "dev-7",
+      "expected": "coding",
+      "prediction": "coding"
+    },
+    {
+      "id": "dev-8",
+      "expected": "coding",
+      "prediction": "coding"
+    },
+    {
+      "id": "dev-9",
+      "expected": "coding",
+      "prediction": "coding"
+    },
+    {
+      "id": "dev-10",
+      "expected": "finance",
+      "prediction": "finance"
+    },
+    {
+      "id": "dev-11",
+      "expected": "finance",
+      "prediction": "finance"
+    },
+    {
+      "id": "dev-12",
+      "expected": "finance",
+      "prediction": "finance"
+    },
+    {
+      "id": "dev-13",
+      "expected": "finance",
+      "prediction": "finance"
+    },
+    {
+      "id": "dev-14",
+      "expected": "finance",
+      "prediction": "finance"
+    },
+    {
+      "id": "dev-15",
+      "expected": "finance",
+      "prediction": "finance"
+    },
+    {
+      "id": "dev-16",
+      "expected": "finance",
+      "prediction": "finance"
+    },
+    {
+      "id": "dev-17",
+      "expected": "finance",
+      "prediction": "finance"
+    },
+    {
+      "id": "dev-18",
+      "expected": "finance",
+      "prediction": "finance"
+    },
+    {
+      "id": "dev-19",
+      "expected": "data_analysis",
+      "prediction": "data_analysis"
+    },
+    {
+      "id": "dev-20",
+      "expected": "data_analysis",
+      "prediction": "data_analysis"
+    },
+    {
+      "id": "dev-21",
+      "expected": "data_analysis",
+      "prediction": "data_analysis"
+    },
+    {
+      "id": "dev-22",
+      "expected": "data_analysis",
+      "prediction": "data_analysis"
+    },
+    {
+      "id": "dev-23",
+      "expected": "data_analysis",
+      "prediction": "data_analysis"
+    },
+    {
+      "id": "dev-24",
+      "expected": "data_analysis",
+      "prediction": "data_analysis"
+    },
+    {
+      "id": "dev-25",
+      "expected": "data_analysis",
+      "prediction": "data_analysis"
+    },
+    {
+      "id": "dev-26",
+      "expected": "data_analysis",
+      "prediction": "data_analysis"
+    },
+    {
+      "id": "dev-27",
+      "expected": "data_analysis",
+      "prediction": "data_analysis"
+    },
+    {
+      "id": "dev-28",
+      "expected": "research",
+      "prediction": "research"
+    },
+    {
+      "id": "dev-29",
+      "expected": "research",
+      "prediction": "research"
+    },
+    {
+      "id": "dev-30",
+      "expected": "research",
+      "prediction": "research"
+    },
+    {
+      "id": "dev-31",
+      "expected": "research",
+      "prediction": "research"
+    },
+    {
+      "id": "dev-32",
+      "expected": "research",
+      "prediction": "research"
+    },
+    {
+      "id": "dev-33",
+      "expected": "research",
+      "prediction": "research"
+    },
+    {
+      "id": "dev-34",
+      "expected": "research",
+      "prediction": "research"
+    },
+    {
+      "id": "dev-35",
+      "expected": "research",
+      "prediction": "research"
+    },
+    {
+      "id": "dev-36",
+      "expected": "research",
+      "prediction": "research"
+    },
+    {
+      "id": "dev-37",
+      "expected": "mathematics",
+      "prediction": "mathematics"
+    },
+    {
+      "id": "dev-38",
+      "expected": "mathematics",
+      "prediction": "mathematics"
+    },
+    {
+      "id": "dev-39",
+      "expected": "mathematics",
+      "prediction": "mathematics"
+    },
+    {
+      "id": "dev-40",
+      "expected": "mathematics",
+      "prediction": "mathematics"
+    },
+    {
+      "id": "dev-41",
+      "expected": "mathematics",
+      "prediction": "mathematics"
+    },
+    {
+      "id": "dev-42",
+      "expected": "mathematics",
+      "prediction": "mathematics"
+    },
+    {
+      "id": "dev-43",
+      "expected": "mathematics",
+      "prediction": "mathematics"
+    },
+    {
+      "id": "dev-44",
+      "expected": "mathematics",
+      "prediction": "mathematics"
+    },
+    {
+      "id": "dev-45",
+      "expected": "mathematics",
+      "prediction": "mathematics"
+    },
+    {
+      "id": "dev-46",
+      "expected": "general_assistance",
+      "prediction": "general_assistance"
+    },
+    {
+      "id": "dev-47",
+      "expected": "general_assistance",
+      "prediction": "general_assistance"
+    },
+    {
+      "id": "dev-48",
+      "expected": "general_assistance",
+      "prediction": "general_assistance"
+    },
+    {
+      "id": "dev-49",
+      "expected": "general_assistance",
+      "prediction": "general_assistance"
+    },
+    {
+      "id": "dev-50",
+      "expected": "general_assistance",
+      "prediction": "general_assistance"
+    },
+    {
+      "id": "dev-51",
+      "expected": "general_assistance",
+      "prediction": "general_assistance"
+    },
+    {
+      "id": "dev-52",
+      "expected": "general_assistance",
+      "prediction": "general_assistance"
+    },
+    {
+      "id": "dev-53",
+      "expected": "general_assistance",
+      "prediction": "general_assistance"
+    },
+    {
+      "id": "dev-54",
+      "expected": "general_assistance",
+      "prediction": "general_assistance"
+    },
+    {
+      "id": "dev-55",
+      "expected": "ambiguous",
+      "prediction": "ambiguous"
+    },
+    {
+      "id": "dev-56",
+      "expected": "ambiguous",
+      "prediction": "ambiguous"
+    },
+    {
+      "id": "dev-57",
+      "expected": "ambiguous",
+      "prediction": "ambiguous"
+    },
+    {
+      "id": "dev-58",
+      "expected": "ambiguous",
+      "prediction": "ambiguous"
+    },
+    {
+      "id": "dev-59",
+      "expected": "ambiguous",
+      "prediction": "ambiguous"
+    },
+    {
+      "id": "dev-60",
+      "expected": "ambiguous",
+      "prediction": "ambiguous"
+    },
+    {
+      "id": "dev-61",
+      "expected": "ambiguous",
+      "prediction": "ambiguous"
+    },
+    {
+      "id": "dev-62",
+      "expected": "ambiguous",
+      "prediction": "ambiguous"
+    },
+    {
+      "id": "dev-63",
+      "expected": "ambiguous",
+      "prediction": "ambiguous"
+    },
+    {
+      "id": "dev-64",
+      "expected": "ambiguous",
+      "prediction": "ambiguous"
+    },
+    {
+      "id": "dev-65",
+      "expected": "ambiguous",
+      "prediction": "ambiguous"
+    },
+    {
+      "id": "dev-66",
+      "expected": "ambiguous",
+      "prediction": "ambiguous"
+    },
+    {
+      "id": "dev-67",
+      "expected": "ood",
+      "prediction": "ood"
+    },
+    {
+      "id": "dev-68",
+      "expected": "ood",
+      "prediction": "ood"
+    },
+    {
+      "id": "dev-69",
+      "expected": "ood",
+      "prediction": "ood"
+    },
+    {
+      "id": "dev-70",
+      "expected": "ood",
+      "prediction": "ood"
+    },
+    {
+      "id": "dev-71",
+      "expected": "ood",
+      "prediction": "ood"
+    },
+    {
+      "id": "dev-72",
+      "expected": "ood",
+      "prediction": "ood"
+    },
+    {
+      "id": "dev-73",
+      "expected": "ood",
+      "prediction": "ood"
+    },
+    {
+      "id": "dev-74",
+      "expected": "ood",
+      "prediction": "ood"
+    },
+    {
+      "id": "dev-75",
+      "expected": "ood",
+      "prediction": "ood"
+    },
+    {
+      "id": "dev-76",
+      "expected": "ood",
+      "prediction": "ood"
+    },
+    {
+      "id": "dev-77",
+      "expected": "ood",
+      "prediction": "ood"
+    },
+    {
+      "id": "dev-78",
+      "expected": "ood",
+      "prediction": "ood"
+    }
+  ]
+}
