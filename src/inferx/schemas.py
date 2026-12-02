@@ -115,6 +115,11 @@ class ServiceStatus(BaseModel):
     status: str
 
 
+class ModelInfo(BaseModel):
+    model_id: str
+    execution: str
+
+
 class AgentsResponse(BaseModel):
     request_id: UUID
     agents: tuple[Agent, ...]

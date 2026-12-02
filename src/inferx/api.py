@@ -11,10 +11,11 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from inferx.classifier import Classifier, RuleClassifier
+from inferx.classifier import RULES_VERSION, Classifier, RuleClassifier
 from inferx.classifiers_v2 import HEURISTIC_ID, LINEAR_ID, HeuristicClassifier, LinearClassifier
 from inferx.config import Settings
 from inferx.registry import Registry
+from inferx.remote_classifier import REMOTE_ID, RemoteClassifier
 from inferx.routing import route
 from inferx.schemas import (
     AgentsResponse,
@@ -22,6 +23,7 @@ from inferx.schemas import (
     ErrorDetail,
     ErrorResponse,
     Input,
+    ModelInfo,
     RouteResponse,
     ServiceStatus,
 )
@@ -139,6 +141,19 @@ def create_app(settings: Settings | None = None, classifier: Classifier | None =
             raise HTTPException(status_code=503)
         return ServiceStatus(request_id=request_id, status="ready")
 
+    @app.get("/v1/model")
+    def model_info() -> ModelInfo:
+        model_id = getattr(active_classifier, "model_id", None)
+        if not isinstance(model_id, str):
+            model_id = {
+                RuleClassifier: RULES_VERSION,
+                HeuristicClassifier: HEURISTIC_ID,
+                LinearClassifier: LINEAR_ID,
+                StatisticalClassifier: STATISTICAL_ID,
+            }.get(type(active_classifier), type(active_classifier).__name__)
+        execution = "remote" if isinstance(active_classifier, RemoteClassifier) else "local"
+        return ModelInfo(model_id=model_id, execution=execution)
+
     @app.get("/v1/agents")
     def agents(request_id: RequestID) -> AgentsResponse:
         return AgentsResponse(request_id=request_id, agents=registry.settings.agents)
@@ -167,6 +182,8 @@ def configured_classifier() -> Classifier:
     choice = os.getenv("INFERX_CLASSIFIER", "rules-v1")
     if choice == "rules-v1":
         return RuleClassifier()
+    if choice == REMOTE_ID:
+        return RemoteClassifier.from_env()
     if choice == HEURISTIC_ID:
         return HeuristicClassifier()
     if choice in (LINEAR_ID, STATISTICAL_ID):
