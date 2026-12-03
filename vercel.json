@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "src/inferx/api.py": {
+      "excludeFiles": "{docs/**,experiments/**,notebooks/**,tests/**,data/**,.cache/**,checkpoints/**,requirements-cloud.txt}"
+    }
+  }
+}

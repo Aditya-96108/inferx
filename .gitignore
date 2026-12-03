@@ -21,6 +21,7 @@ npm-debug.log*
 !.env.example
 *.pem
 *.key
+.env.local
 
 # Local data, models and experiment output
 data/raw/

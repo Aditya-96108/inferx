@@ -54,6 +54,10 @@ uv run --locked python -m experiments.evaluate --split frozen --repeats 20 --jso
 
 See the [Python 3.12 benchmark and error analysis](docs/benchmarks/BASELINE_RESULTS_PY312.md), [original Python 3.13 report](docs/benchmarks/BASELINE_RESULTS.md), and [dataset](data/baseline-v1/README.md). Set `UV_PROJECT_ENVIRONMENT` in each PowerShell session to use the same isolated environment.
 
+## Vercel deployment
+
+The FastAPI application is configured for Vercel's Python runtime through `tool.vercel.entrypoint`. Python 3.12 is selected by `.python-version`. The deployment excludes tests, experiment code, datasets, notebooks, caches and checkpoints while preserving any separately supplied classifier artifacts. See the [Vercel deployment notes](docs/deployment/VERCEL.md) for runtime and serverless filesystem constraints.
+
 ## Train and compare CPU classifiers
 
 Run from the repository root with the locked development dependencies.
