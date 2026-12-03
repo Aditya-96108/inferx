@@ -94,6 +94,7 @@ def test_decision_log_excludes_user_content(caplog: pytest.LogCaptureFixture) ->
 
 
 def test_remote_classifier_fallback_and_versioned_endpoint(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("INFERX_SERVICE_API_KEY", "test-service-key")
     classifier = RemoteClassifier(
         "https://inference.example/v1/classify", fallback=None, expected_model_id="mini-v7"
     )

@@ -29,6 +29,8 @@ class _NoRedirect(HTTPRedirectHandler):
 class RemoteClassifier:
     """Call an InferX-compatible HTTPS classifier without loading ML packages."""
 
+    is_external = True
+
     def __init__(
         self,
         endpoint: str,

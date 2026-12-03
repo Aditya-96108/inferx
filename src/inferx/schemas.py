@@ -110,6 +110,25 @@ class RouteResponse(BaseModel):
     decision: Decision
 
 
+class DecisionTraceResponse(BaseModel):
+    provider: str
+    model_version: str
+    provider_confidence: float | None = Field(default=None, ge=0, le=1)
+    escalation_reason: str | None
+    latency_ms: float = Field(ge=0)
+    fallback: bool
+    cost_usd: float | None = Field(default=None, ge=0)
+    input_tokens: int | None = Field(default=None, ge=0)
+    output_tokens: int | None = Field(default=None, ge=0)
+
+
+class DecisionResponse(BaseModel):
+    request_id: UUID
+    classification: Classification
+    decision: Decision
+    trace: DecisionTraceResponse
+
+
 class ServiceStatus(BaseModel):
     request_id: UUID
     status: str

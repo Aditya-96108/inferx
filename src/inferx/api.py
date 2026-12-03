@@ -5,21 +5,29 @@ from pathlib import Path
 from typing import Annotated, Any
 from uuid import UUID, uuid4
 
-from fastapi import Depends, FastAPI, Request, Response
+from dotenv import load_dotenv
+from fastapi import Depends, FastAPI, Header, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from inferx.classifier import RULES_VERSION, Classifier, RuleClassifier
-from inferx.classifiers_v2 import HEURISTIC_ID, LINEAR_ID, HeuristicClassifier, LinearClassifier
+from inferx.classifier import Classifier, RuleClassifier
 from inferx.config import Settings
+from inferx.decision_provider import (
+    DecisionProvider,
+    _classifier_id,
+    configured_decision_provider,
+    service_key_matches,
+)
 from inferx.registry import Registry
-from inferx.remote_classifier import REMOTE_ID, RemoteClassifier
+from inferx.remote_classifier import RemoteClassifier
 from inferx.routing import route
 from inferx.schemas import (
     AgentsResponse,
     Classification,
+    DecisionResponse,
+    DecisionTraceResponse,
     ErrorDetail,
     ErrorResponse,
     Input,
@@ -27,11 +35,11 @@ from inferx.schemas import (
     RouteResponse,
     ServiceStatus,
 )
-from inferx.statistical_v3 import STATISTICAL_ID, StatisticalClassifier
 from inferx.traces import record
 
 logger = logging.getLogger("inferx.api")
 REQUEST_ID_HEADER = "X-Request-ID"
+load_dotenv(Path(".env.local"), override=False)
 
 
 def error(request_id: UUID, status: int, code: str, message: str) -> JSONResponse:
@@ -88,10 +96,18 @@ def request_identifier(request: Request) -> UUID:
 RequestID = Annotated[UUID, Depends(request_identifier)]
 
 
-def create_app(settings: Settings | None = None, classifier: Classifier | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None,
+    classifier: Classifier | None = None,
+    decision_provider: DecisionProvider | None = None,
+) -> FastAPI:
     settings = settings if settings is not None else Settings()
     registry = Registry(settings)
     active_classifier = classifier if classifier is not None else RuleClassifier()
+    active_provider = decision_provider or configured_decision_provider(active_classifier)
+    service_api_key = os.getenv("INFERX_SERVICE_API_KEY")
+    if active_provider.is_external and not service_api_key:
+        raise ValueError("Set INFERX_SERVICE_API_KEY to protect external decision requests")
     app = FastAPI(title="InferX", version="0.1.0")
     app.add_middleware(BodyLimit, max_bytes=settings.max_body_bytes)
 
@@ -131,6 +147,10 @@ def create_app(settings: Settings | None = None, classifier: Classifier | None =
         result.candidate_agent = agent.id if agent else None
         return result
 
+    def require_service_auth(provided_key: str | None) -> None:
+        if not service_key_matches(provided_key, service_api_key):
+            raise HTTPException(status_code=401, detail="Authentication required")
+
     @app.get("/health")
     def health(request_id: RequestID) -> ServiceStatus:
         return ServiceStatus(request_id=request_id, status="ok")
@@ -145,12 +165,7 @@ def create_app(settings: Settings | None = None, classifier: Classifier | None =
     def model_info() -> ModelInfo:
         model_id = getattr(active_classifier, "model_id", None)
         if not isinstance(model_id, str):
-            model_id = {
-                RuleClassifier: RULES_VERSION,
-                HeuristicClassifier: HEURISTIC_ID,
-                LinearClassifier: LINEAR_ID,
-                StatisticalClassifier: STATISTICAL_ID,
-            }.get(type(active_classifier), type(active_classifier).__name__)
+            model_id = _classifier_id(active_classifier)
         execution = "remote" if isinstance(active_classifier, RemoteClassifier) else "local"
         return ModelInfo(model_id=model_id, execution=execution)
 
@@ -163,39 +178,59 @@ def create_app(settings: Settings | None = None, classifier: Classifier | None =
     }
 
     @app.post("/v1/classify", responses=errors)
-    def classify_request(payload: Input, request_id: RequestID) -> Classification:
+    def classify_request(
+        payload: Input,
+        request_id: RequestID,
+        service_key: Annotated[str | None, Header(alias="X-InferX-Service-Key")] = None,
+    ) -> Classification:
+        if isinstance(active_classifier, RemoteClassifier):
+            require_service_auth(service_key)
         result = classify(payload, request_id)
         record(result)
         return result
 
     @app.post("/v1/route", responses=errors)
-    def route_request(payload: Input, request_id: RequestID) -> RouteResponse:
+    def route_request(
+        payload: Input,
+        request_id: RequestID,
+        service_key: Annotated[str | None, Header(alias="X-InferX-Service-Key")] = None,
+    ) -> RouteResponse:
+        if isinstance(active_classifier, RemoteClassifier):
+            require_service_auth(service_key)
         result = classify(payload, request_id)
         decision = route(result, registry)
         record(result, decision)
         return RouteResponse(request_id=request_id, classification=result, decision=decision)
 
+    @app.post("/v1/decision", responses=errors)
+    def decision_request(
+        payload: Input,
+        request_id: RequestID,
+        service_key: Annotated[str | None, Header(alias="X-InferX-Service-Key")] = None,
+    ) -> DecisionResponse:
+        if active_provider.is_external:
+            require_service_auth(service_key)
+        envelope = active_provider.decide(payload, request_id)
+        result = envelope.classification
+        agent = registry.agent_for(result.domain)
+        result.candidate_agent = result.candidate_agent or (agent.id if agent else None)
+        decision = route(result, registry)
+        trace = DecisionTraceResponse(**envelope.trace.__dict__)
+        record(result, decision)
+        return DecisionResponse(
+            request_id=request_id, classification=result, decision=decision, trace=trace
+        )
+
     return app
 
 
 def configured_classifier() -> Classifier:
+    from inferx.decision_provider import configured_local_classifier
+
     choice = os.getenv("INFERX_CLASSIFIER", "rules-v1")
-    if choice == "rules-v1":
-        return RuleClassifier()
-    if choice == REMOTE_ID:
+    if choice == "remote-transformer-v1":
         return RemoteClassifier.from_env()
-    if choice == HEURISTIC_ID:
-        return HeuristicClassifier()
-    if choice in (LINEAR_ID, STATISTICAL_ID):
-        path = os.getenv("INFERX_MODEL_PATH")
-        if not path:
-            raise ValueError("Set INFERX_MODEL_PATH to a locally trained JSON artifact")
-        return (
-            LinearClassifier.load(Path(path))
-            if choice == LINEAR_ID
-            else StatisticalClassifier.load(Path(path))
-        )
-    raise ValueError("Unsupported INFERX_CLASSIFIER setting")
+    return configured_local_classifier()
 
 
 app = create_app(classifier=configured_classifier())
