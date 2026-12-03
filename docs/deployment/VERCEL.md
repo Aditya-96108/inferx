@@ -27,6 +27,8 @@ GET https://<deployment-domain>/openapi.json
 
 Expect HTTP 200 from all four endpoints. If the GitHub commit does not trigger Vercel, confirm the repository integration, production branch (`main`), project root, Python runtime, and configured environment variables in the Vercel dashboard, then redeploy the latest `main` commit.
 
+The default deployment remains local `rules-v1` and `local-first`. If enabling a remote classifier or Jev decision mode, add the provider key and a separate `INFERX_SERVICE_API_KEY` through Vercel Environment Variables, redeploy, and configure Gateway spend controls plus an edge rate limit before public use. Remote decision calls send request text/context to the provider and may incur usage charges. See [JEV decision setup and limits](JEV_DECISIONS.md).
+
 ## References
 
 - [Python entrypoints, dependency files and bundle exclusions](https://vercel.com/docs/functions/runtimes/python)

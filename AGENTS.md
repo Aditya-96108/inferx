@@ -59,6 +59,9 @@ InferX is an open-source, ML-assisted inference gateway intended to reduce the c
 - Keep transformer dependencies in `requirements-cloud.txt`; do not add them to default runtime/dev dependencies or lightweight CI.
 - Remote inference is opt-in. Load credentials only from environment/secret management, require TLS except loopback tests, bound timeouts and request/response sizes, redact errors, report model versions and preserve a conservative documented fallback. Never expose credentials in source, logs or API responses.
 - Apply this policy to all future InferX sessions, including inference optimization, JEV integration and deployment.
+- JEV is an external, potentially billable decision provider. Never make live JEV calls or external benchmark calls without the participant's explicit approval for the concrete sample count and usage cap. An ignored `.env.local` may be loaded for local development, but check that it is Git-ignored before relying on it and never print its values.
+- JEV and remote-classifier routes require `INFERX_SERVICE_API_KEY`; preserve `local-first` as the default. Keep each decision to one provider request with at most one bounded retry. Process-local limits do not form a global quota on serverless deployments; document and require provider-account spend/rate controls before public exposure.
+- JEV questions return semantic suggestions only. Tool availability and execution permissions remain deterministic application policy and must never be inferred from a model answer.
 
 ## Benchmark integrity
 

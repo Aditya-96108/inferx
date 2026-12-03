@@ -4,13 +4,15 @@
 
 ## CX-002 implementation
 
-The single Python service validates inputs, classifies by rules, selects typed agent and capability entries, and returns a route recommendation or abstention. A generated UUID correlates structured errors and decision metadata. Context is accepted as bounded input and stays request-local. The rules inspect the current message and flag a limited set of unresolved references. Offline tools live under `experiments/`. Provider execution and the OpenAI-compatible chat endpoint are deferred until a real provider adapter exists. The development service binds to loopback in the documented command.
+The single Python service validates inputs, classifies by rules, selects typed agent and capability entries, and returns a route recommendation or abstention. A generated UUID correlates structured errors and decision metadata. Context is accepted as bounded input and stays request-local. The rules inspect the current message and flag a limited set of unresolved references. Offline tools live under `experiments/`. Chat completion/provider execution remains deferred; the later CX-004 and CX-005 work adds separate opt-in remote classification and typed decision adapters. The development service binds to loopback in the documented command.
 
 CX-003 keeps the original rules as the API default and exposes an expanded heuristic and an offline-trained linear classifier by startup configuration. The linear model uses a bounded, schema-validated JSON artifact and pure Python inference. Invalid classifier configuration fails startup. See the [classifier model card](CLASSIFIER_MODEL_CARD.md).
 
 CX-003B adds a third opt-in statistical adapter. It keeps confidence, ambiguity, OOD and acceptance separate at the API boundary. Unknown requests can be rejected for insufficient evidence without asserting OOD. See [ADR-0004](decisions/ADR-0004-classification-and-abstention.md).
 
 CX-004 adds an opt-in, standard-library-only remote classifier adapter. It sends bounded validated inputs to a configured HTTPS `/v1/classify` endpoint, supports environment-based bearer authentication, bounded timeouts, explicit rules fallback and model-version reporting. The local default remains `rules-v1`. `/v1/model` reports selected model ID and whether execution is local or remote; `/ready` validates local service configuration but does not probe the remote model. Training code is isolated to the cloud-only notebook and optional requirements.
+
+CX-005 adds `/v1/decision`, a provider-independent interface that adapts all existing classifiers and optionally uses Vercel AI Gateway's native typed Jev endpoint. `local-first` is the default. `jev-only` and validation-threshold hybrid routing are opt-in and require a service API key; tool recommendations remain suggestions only. The application does not implement a global budget or serverless-safe rate limiter, so those must be enforced at the gateway and deployment edge before public exposure. The benchmark harness is implemented but live provider measurements are pending approval.
 
 ## Design goals
 
@@ -31,7 +33,7 @@ flowchart LR
     Intel --> Rules[Rule baseline]
     Intel --> ML[TF-IDF + Logistic Regression]
     Intel --> Remote[Optional hosted transformer classifier]
-    Intel --> Jev[Optional Jev adapter, gated on verification]
+    Intel --> Jev[Opt-in typed Jev decisions]
     Rules --> Cal[Confidence calibration + ambiguity policy]
     ML --> Cal
     Remote --> Cal
@@ -84,9 +86,11 @@ flowchart LR
 1. **Rules:** transparent routing for explicit parameters, pinned models, obvious modes, size limits and known safety constraints.
 2. **TF-IDF + Logistic Regression:** inexpensive text baseline; versioned vocabulary and label map; evaluate calibration and drift.
 3. **Fine-tuned DistilBERT or lightweight encoder:** only if the lower-cost baseline misses acceptance criteria. Compare full fine-tuning with parameter-efficient tuning only when the selected model/training stack supports a fair, reproducible comparison.
-4. **Jev adapter:** optional implementation of the classifier interface only after confirming the intended product spelling, official API, output schema/probability semantics, data terms, latency, cost, retention and reliability. No dependency assumed.
+4. **Jev adapter:** implemented as an opt-in typed `DecisionProvider` using Vercel AI Gateway's native evaluation API. It records the provider/model and optional provider confidence, token counts and cost, validates response types, and never treats tool suggestions as permissions. Live reliability, retention, costs for this account and decision quality remain unverified.
 
-Training and threshold calibration use train/validation data only; online serving loads immutable model artifacts. Each model falls back to rules or abstention when unavailable.
+Training and threshold calibration use train/validation data only; online serving loads immutable model artifacts. Each model falls back to rules or abstention when unavailable. `local-first` remains the default. `jev-only` and `hybrid` are explicit modes; hybrid requires an operator-supplied validation-selected local threshold. Confidence values remain provider-specific. External decision routes require `INFERX_SERVICE_API_KEY`, and one incoming decision is bounded to two attempts. The service key does not provide a global rate or spend limit on serverless deployments.
+
+Jev sends the bounded message and recent context to the configured provider endpoint. The adapter accepts only TLS to the Vercel AI Gateway evaluation URL, enforces time and response limits, retries at most once for transient HTTP/network failures, and returns redacted errors. Callers must configure gateway account budgets and platform rate limits before public exposure. No live provider request has been made in CX-005.
 
 ### Cloud-only transformer and remote-serving boundary
 

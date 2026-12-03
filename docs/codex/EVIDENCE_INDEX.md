@@ -48,3 +48,10 @@ Do not infer session model, reasoning effort, hidden tool calls, agent delegatio
 - [Cloud execution and remote classifier configuration](../research/CLOUD_EXECUTION.md)
 - [Colab/Kaggle notebook](../../notebooks/CX004_cloud_transformers.ipynb)
 - [ADR-0005 cloud-only training and remote inference](../architecture/decisions/ADR-0005-cloud-transformers-and-remote-inference.md)
+
+## CX-005 evidence
+
+- [Vercel deployment fix, JEV adapter, local checks and pending approvals](sessions/CX-005.md)
+- [JEV integration, configuration and LiteLLM investigation](../deployment/JEV_DECISIONS.md)
+- [Paired decision benchmark and external-call approval protocol](../benchmarks/DECISION_PROVIDERS.md)
+- [Vercel deployment verification instructions](../deployment/VERCEL.md)

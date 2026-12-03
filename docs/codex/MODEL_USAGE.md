@@ -32,3 +32,7 @@ Available runtime metadata identifies the Codex model as `gpt-6.2-sol`. Reasonin
 ## CX-004
 
 Available runtime metadata identifies the Codex model as `gpt-6.2-sol`. Reasoning effort is not exposed in the available session metadata and remains pending participant confirmation. No delegated agents or model inference services were used. Transformer training was not executed; no cloud notebook runtime was available to this session.
+
+## CX-005
+
+Codex model identifier and reasoning effort are not exposed in the available live-session metadata; both remain pending participant confirmation. No delegated agents or live model inference services were used. The Jev HTTP contract tests used a mocked transport only.

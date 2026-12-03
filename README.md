@@ -2,7 +2,7 @@
 
 InferX is a planned, open-source AI inference gateway exploring how request classification, context selection, model routing, orchestration and selective verification can work together to reduce the cost and latency of successful AI tasks while maintaining measured output quality.
 
-**Status:** InferX provides a local classification and routing API, two versioned heuristic baselines and an optional CPU-trained text classifier. The API returns routing recommendations. Provider execution, tool execution and chat completions are planned.
+**Status:** InferX provides a local classification and routing API, versioned lightweight classifiers, an optional remote transformer classifier, and an opt-in typed-decision adapter for Vercel AI Gateway/Jev. The default remains local `rules-v1`; decisions and tool suggestions never execute tools. Live JEV access and external benchmarks remain unverified and require explicit approval.
 
 ## Why explore this?
 
@@ -111,6 +111,20 @@ Transformer packages, weights, caches and training are restricted to a Colab/Kag
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aditya-96108/inferx/blob/main/notebooks/CX004_cloud_transformers.ipynb)
 
 Open the [cloud execution guide](docs/research/CLOUD_EXECUTION.md) for setup and recovery instructions. The notebook includes GPU verification, a smoke test, frozen MiniLM, DistilBERT weighted/unweighted runs, LoRA, profiling and paired evaluation. Colab can persist checkpoints and reports in Google Drive after you authorize Drive mounting; Kaggle outputs persist with a saved notebook version. The result-only ZIP excludes weights and caches. Experiments are pending; no training run is claimed until its actual artifacts are generated and reviewed. CX-005 ONNX/INT8 work is deferred.
+
+### CX-005 typed decision provider
+
+`POST /v1/decision` uses the provider-independent decision interface. `INFERX_ROUTING_MODE` defaults to `local-first`; optional `jev-only` and `hybrid` modes use Vercel AI Gateway's native `POST /v1/evaluate` API with typed Choice, Score and Boolean questions. The local classifier selection remains independently configurable through `INFERX_CLASSIFIER`. Hybrid mode requires an explicit validation-selected `INFERX_HYBRID_THRESHOLD`; local and Jev confidence values are recorded with provider identity and are never treated as interchangeable. Tool suggestions are not execution permissions.
+
+The native request sends the message and bounded recent context to Vercel when a remote mode is enabled. Use only data permitted for that provider. `.env.local` is Git-ignored and loaded for local development; do not paste or print its values. Configure `AI_GATEWAY_API_KEY`, `JEV_MODEL=typesafe-ai/jev-1.14.0`, `JEV_API_URL=https://ai-gateway.vercel.sh/v1/evaluate`, `INFERX_ROUTING_MODE`, and a separate `INFERX_SERVICE_API_KEY` in your local secret file or deployment environment. Externally billed decision requests require the `X-InferX-Service-Key` header.
+
+```powershell
+$env:INFERX_ROUTING_MODE = "jev-only"
+$env:INFERX_SERVICE_API_KEY = "<local service secret>"
+uv run --locked uvicorn inferx.api:app --host 127.0.0.1 --port 8000
+```
+
+The process allows at most two gateway attempts per decision (one retry for a bounded transient failure); the benchmark harness disables retries and caps a whole benchmark invocation at five external requests across its selected external arms. The separate fixed smoke script caps each approved run at five requests with no retries. A shared service key is authentication, not a per-user quota. Serverless process limits are not a global spending cap: configure provider-account usage/spend controls and platform rate limits before public exposure. External JEV calls and benchmark runs are not performed by tests. See the [JEV adapter notes](docs/deployment/JEV_DECISIONS.md), [paired benchmark protocol](docs/benchmarks/DECISION_PROVIDERS.md), and [session evidence](docs/codex/sessions/CX-005.md).
 
 For an already-hosted, authenticated InferX-compatible classifier, the API supports an explicit remote opt-in. Inject the key from a secret manager and configure an HTTPS endpoint; do not commit credentials:
 
