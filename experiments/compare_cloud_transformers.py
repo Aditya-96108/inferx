@@ -2,6 +2,7 @@
 
 import csv
 import json
+import os
 from pathlib import Path
 
 from experiments.cloud_transformers import OUTPUT
@@ -10,7 +11,10 @@ from experiments.dataset_v3 import OUT, digest
 
 def main() -> None:
     manifest = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
-    baseline_path = Path("artifacts/classification-v3/benchmark.json")
+    baseline_path = (
+        Path(os.getenv("INFERX_STATISTICAL_ARTIFACT_DIR", "artifacts/classification-v3"))
+        / "benchmark.json"
+    )
     baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
     if baseline["test_sha256"] != manifest["splits"]["test"]["sha256"]:
         raise ValueError("Statistical baseline and neural runs do not share the same test split")

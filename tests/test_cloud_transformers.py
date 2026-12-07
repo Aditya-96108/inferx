@@ -61,3 +61,11 @@ def test_cloud_notebook_has_independent_runs_persistence_and_results_export() ->
     assert "distilbert-unweighted-v1" in source
     assert "distilbert-lora-v1" in source
     assert "cx004-results-only.zip" in source
+
+
+def test_transformer_smoke_records_backward_and_safe_tensor_readback() -> None:
+    source = Path("experiments/cloud_transformers.py").read_text(encoding="utf-8")
+    assert '"backward_pass_completed": backward_steps > 0' in source
+    assert '"checkpoint_roundtrip_tensor_count": len(serialized_tensors)' in source
+    assert "safetensors.load_file" in source
+    assert '"test_split_evaluated": False' in source

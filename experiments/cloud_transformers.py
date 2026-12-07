@@ -749,6 +749,7 @@ def run_transformer(args: argparse.Namespace, *, lora: bool) -> None:
     prior_training_seconds = float(progress.get("cumulative_training_seconds", 0.0))
     prior_changed_parameters = bool(progress.get("changed_trainable_parameters", False))
     started = time.perf_counter()
+    backward_steps = 0
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device)
     precision = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
@@ -771,6 +772,7 @@ def run_transformer(args: argparse.Namespace, *, lora: bool) -> None:
                     outputs.logits, batch["labels"], weight=loss_weights
                 )
             scaler.scale(loss).backward()
+            backward_steps += 1
             scaler.unscale_(optimizer)
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             scaler.step(optimizer)
@@ -868,6 +870,13 @@ def run_transformer(args: argparse.Namespace, *, lora: bool) -> None:
     )
     if args.smoke_test:
         finite_loss = all(math.isfinite(float(item["train_loss"])) for item in curves)
+        safetensors = import_module("safetensors.torch")
+        safe_weight_files = sorted(checkpoint.glob("*.safetensors"))
+        if not safe_weight_files:
+            raise RuntimeError("Smoke test did not serialize a safe-tensor checkpoint")
+        serialized_tensors = safetensors.load_file(str(safe_weight_files[0]), device="cpu")
+        if not serialized_tensors:
+            raise RuntimeError("Smoke test checkpoint contains no serialized tensors")
         smoke = {
             "model_id": model_id,
             "smoke_test_only": True,
@@ -878,6 +887,10 @@ def run_transformer(args: argparse.Namespace, *, lora: bool) -> None:
             "training_seconds": duration,
             "changed_trainable_parameters": changed_parameters,
             "finite_training_loss": finite_loss,
+            "backward_steps": backward_steps,
+            "backward_pass_completed": backward_steps > 0,
+            "checkpoint_roundtrip_tensor_count": len(serialized_tensors),
+            "safe_checkpoint_files": [path.name for path in safe_weight_files],
             "loss_curve": curves,
             "peak_memory": memory_snapshot(),
             "process_peak_rss_bytes": peak_rss.stop(),
@@ -886,8 +899,10 @@ def run_transformer(args: argparse.Namespace, *, lora: bool) -> None:
         (OUTPUT / f"{model_id}-smoke.json").write_text(
             json.dumps(smoke, indent=2) + "\n", encoding="utf-8"
         )
-        if not changed_parameters or not finite_loss:
-            raise RuntimeError("Smoke test found unchanged parameters or non-finite loss")
+        if not changed_parameters or not finite_loss or backward_steps < 1:
+            raise RuntimeError(
+                "Smoke test found unchanged parameters, non-finite loss or no backward pass"
+            )
         print(json.dumps(smoke, indent=2))
         return
     test_probs, test_truth, test_seconds = infer(model, test_loader, device, torch)
