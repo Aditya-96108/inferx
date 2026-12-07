@@ -49,6 +49,12 @@ Do not infer session model, reasoning effort, hidden tool calls, agent delegatio
 - [Colab/Kaggle notebook](../../notebooks/CX004_cloud_transformers.ipynb)
 - [ADR-0005 cloud-only training and remote inference](../architecture/decisions/ADR-0005-cloud-transformers-and-remote-inference.md)
 
+## CX-004R evidence
+
+- [Colab/Kaggle runtime compatibility repair, tests and cloud-run limitations](sessions/CX-004R.md)
+- [Repaired cloud notebook](../../notebooks/CX004_cloud_transformers.ipynb)
+- [Cloud runtime dependency, storage and recovery instructions](../research/CLOUD_EXECUTION.md)
+
 ## CX-005 evidence
 
 - [Vercel deployment fix, JEV adapter, local checks and pending approvals](sessions/CX-005.md)

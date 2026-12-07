@@ -41,3 +41,7 @@ Published CX-003 after a separate reproduction, safety review and verification. 
 ## CX-004 coverage
 
 Verified CX-003B publication and remote CI. Inspected the v3 data/risks and workstation resources. Updated `AGENTS.md` with the participant's cloud-only restriction; prepared pinned cloud-only MiniLM/DistilBERT/LoRA scripts and notebook, a standard-library remote classifier adapter, ADR and documentation. Added lightweight tests; no heavy local dependency, weight, dataset or training workload was run. Cloud training, model storage and endpoint deployment remain pending. See [CX-004 evidence](sessions/CX-004.md).
+
+## CX-004R coverage
+
+Repaired cloud notebook bootstrap to preserve provider-native CUDA PyTorch, install explicit project/cloud dependencies without editable `uv_build`, detect package changes requiring a kernel restart, configure repository/PYTHONPATH/cache paths, verify APIs and CUDA in kernel and subprocess, and use temporary artifact storage by default with guarded optional Drive fallback. Added independent checked experiment cells, DistilBERT/LoRA smoke checkpoint checks, safe results-only export/download, and regression tests. Static/local verification is recorded in [CX-004R evidence](sessions/CX-004R.md); fresh Colab/Kaggle GPU execution remains pending. No local heavy packages/weights/datasets or training were used.

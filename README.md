@@ -106,11 +106,11 @@ In another window, send `{"message":"Where can I check my bank account balance?"
 
 ### CX-004 cloud-only transformer experiments
 
-Transformer packages, weights, caches and training are restricted to a Colab/Kaggle GPU runtime. Do not run the transformer notebook on the laptop.
+Transformer packages, weights, caches and training are restricted to a Colab/Kaggle GPU runtime. Do not run the transformer notebook on the laptop. The repaired notebook preserves the provider's native CUDA PyTorch build, verifies dependency/API compatibility before data preparation, uses two rerunnable setup cells, and defaults to temporary cloud artifact/cache paths. Google Drive is optional and off by default; no credential propagation is required. If package installation changes the runtime, restart it and rerun the setup cells.
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aditya-96108/inferx/blob/main/notebooks/CX004_cloud_transformers.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Aditya-96108/inferx/blob/383d46f4521bd3ed7fb3766c6342b92fac084786/notebooks/CX004_cloud_transformers.ipynb)
 
-Open the [cloud execution guide](docs/research/CLOUD_EXECUTION.md) for setup and recovery instructions. The notebook includes GPU verification, a smoke test, frozen MiniLM, DistilBERT weighted/unweighted runs, LoRA, profiling and paired evaluation. Colab can persist checkpoints and reports in Google Drive after you authorize Drive mounting; Kaggle outputs persist with a saved notebook version. The result-only ZIP excludes weights and caches. Experiments are pending; no training run is claimed until its actual artifacts are generated and reviewed. CX-005 ONNX/INT8 work is deferred.
+Open the [cloud execution guide](docs/research/CLOUD_EXECUTION.md) for setup and recovery instructions. The notebook includes GPU/import checks, separate DistilBERT and LoRA smokes, frozen MiniLM, DistilBERT weighted/unweighted runs, LoRA, profiling and paired evaluation. Temporary cloud storage may be deleted when the runtime expires; optional Drive/Kaggle persistence and checkpoint recovery are described in the guide. The results-only ZIP excludes weights, checkpoints, raw data and caches; a separate download cell is disabled by default. CX-004R has repaired the infrastructure, but a fresh cloud run is still required before claiming compatibility through actual training or reporting model results. ONNX/INT8 remains deferred.
 
 ### CX-005 typed decision provider
 
